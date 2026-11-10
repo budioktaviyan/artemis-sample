@@ -1,0 +1,182 @@
+# 📋 Keynote Handoff & Presentation Playbook
+## Modernizing Core Banking UI at Scale
+### Jetpack Compose UI Modernization & Google Artemis Autonomous Visual Parity
+
+> **Event**: DevFest Indonesia Keynote Presentation  
+> **Speaker / Presenter**: Senior Android Software Engineer & Technical Architect (CIMB Niaga OCTO Mobile)  
+> **Target Audience**: Mobile Architects, Senior Android Engineers, Engineering Leads, QA Automation Engineers  
+> **Deck Format**: 18 Compact Keynote Slides (16:9 Widescreen)  
+> **Session Timing**: 30–35 Minutes (22–25 min Presentation + 8–10 min Q&A)  
+> **Deck URL (Google Slides)**: [Edit Presentation Deck](https://docs.google.com/presentation/d/1w-1q1ziUKTjVYxQ0pOKRH4CpOBCVyGqcz0lGglKZenk/edit)  
+
+---
+
+## 🎯 Executive Summary & Context
+
+This handoff package contains the complete technical narrative, visual assets, speaker notes, and presentation slides for the keynote **"Modernizing Core Banking UI at Scale"**. 
+
+In high-consequence core banking applications like **CIMB Niaga OCTO Mobile** (`[OMO]` & `[SYA]`), modernizing from legacy Android XML views to **Jetpack Compose** cannot follow the loose, trial-and-error approach common in greenfield startups. With millions of active users, zero-downtime requirements, strict banking compliance, and an 18+ GB RAM monorepo, visual regressions or state flickers destroy customer trust.
+
+This presentation tells the story of how our engineering team solved this challenge by creating a **resilient, AI-accelerated modernization pipeline** built on three pillars:
+1. **SSoT OctoInk Design System**: 31 Atoms and 59 Molecules providing mathematical consistency.
+2. **Grounded AI with Executable Skills**: Machine-readable runbooks in `.agents/skills/` that turn LLMs into deterministic compilers.
+3. **Google Artemis Autonomous Mobile Testing**: Multimodal agent running on physical Android devices with a 3-tier LLM fallback, generating pixel-by-pixel differential heatmaps and 100% end-to-end verified transaction flows.
+
+---
+
+## 🏛️ The 4 Core Technical Pillars
+
+```mermaid
+flowchart TD
+    subgraph Pillar1["1. Design System & UI Architecture"]
+        DS["OctoInk Design Tokens\n(core-ui-reference.json)"] --> AT["31 Atoms & 59 Molecules"]
+        AT --> MP["Stateless UI & Multi-Preview Matrix\n(Light/Dark, 1.5x Font, Insets)"]
+    end
+
+    subgraph Pillar2["2. Grounded AI & Executable Skills"]
+        SK["Executable Skills (SKILL.md)\nEmbedded in Git (.agents/skills/)"] --> RB["11-Step XML-to-Compose Flow\nAudit -> Plan -> Convert -> Deliver"]
+    end
+
+    subgraph Pillar3["3. Modular Feature Migration Blueprint"]
+        P1["Part 1: Baseline Safety Net (:app)\n24 Old* files isolated"] --> P2["Part 2: Modular Form (:feature:transfer:own-account)\nPure Compose + 74 Unit Tests"]
+        P2 --> P3["Part 3: Router Switch (:app)\nRemote Toggle Canary"]
+        P3 --> P4["Part 4: Summary & Receipt\nRebased on development (d418d22)"]
+    end
+
+    subgraph Pillar4["4. Google Artemis Autonomous Verification"]
+        FB["3-Tier Multi-Provider Fallback\nGemini 3.5 -> OpenAI GPT-4o -> Antigravity"] --> ART["Artemis Closed-Loop Agent\nPerception -> Think -> Act"]
+        ART --> DIFF["A/B Visual Parity Diff\n(Pixel-by-Pixel Heatmap)"]
+        ART --> E2E["E2E Transaction Verification\n(Form -> Summary -> Receipt on Pixel 10 Pro XL)"]
+    end
+
+    Pillar1 --> Pillar2
+    Pillar2 --> Pillar3
+    Pillar3 --> Pillar4
+```
+
+---
+
+## 📑 18-Slide Detailed Breakdown & Narrative Flow
+
+| Slide | Act & Title | Visual Assets | Core Message & Presenter Goal |
+| :---: | :--- | :--- | :--- |
+| **01** | **Title**: Modernizing Core Banking UI at Scale | Cover Layout (DevFest Theme) | Set the tone: High-stakes banking engineering meet modern Jetpack Compose and cutting-edge autonomous AI. |
+| **02** | **Setting the Stage**: Enterprise Scale & XML Bottlenecks | Dual-Card Comparison | Contrast millions of daily transactions with 5–8 levels of nested legacy XML, layout inflation latency, and UI flickering. |
+| **03** | **Act 1**: The UI Migration Paradox & OctoInk North Star | OctoInk Token Blueprint | The developer desire for Compose vs banking demand for zero regression; resolved by 31 Atoms & 59 Molecules. |
+| **04** | **Act 1**: UI Architecture Guardrails: Stateless & Multi-Preview | Multi-Preview Code Block | Emphasize pure stateless UI composables, slot API, and Multi-Preview matrix for theme and font scale validation. |
+| **05** | **Act 2**: Why Raw Prompts Fail & The Power of Skills | LLM Prompt Failure Cards | Explain why raw LLM prompts hallucinate non-standard widgets; contrast with grounded Git-embedded `SKILL.md`. |
+| **06** | **Act 2**: The 11-Step XML-to-Compose Migration Flow | 4-Phase Grid Pipeline | Walk through the deterministic SOP: Audit $\to$ Plan $\to$ Convert $\to$ Safe Delivery. |
+| **07** | **Act 3**: Artemis Closed-Loop Agent: Perception to Action | Closed-Loop Agent Diagram | Introduce Google Artemis: multimodal observation (XML tree + screenshot), dynamic-first locating, and ADB control. |
+| **08** | **Act 4**: Hero Case Study #1 — OCTO Widget (~90% by AI) | `octo_widget_5x2.png`<br/>`octo_widget_2x2.png` | Showcase Jetpack Glance 1.1.1 launcher widget; explain how AI generated 600+ lines of Compose in 2 days and solved Android 16 clip-path bugs. |
+| **09** | **Act 4**: Hero Case Study #2 — Transfer Own Account UI | `compose_own_account_fixed.png` | Complex form migration on real Pixel device: dynamic Source of Fund, currency input, and promo carousel. |
+| **10** | **Act 4**: Feature Modular UI Migration Blueprint | `feature_migration_flow.png` | Present the executed Rekomendasi A 4-part stack rebased cleanly onto `development` (`d418d22`) with 74/74 unit tests passing. |
+| **11** | **Act 4**: Transfer Own Account: Multi-State UI Previews | Multi-State Matrix Cards | Show how empty, filled, invalid, and loading UI states are rendered instantaneously in the IDE without building APKs. |
+| **12** | **Act 5**: Tool 1: Compose Designer Web (Living Storybook) | `compose_designer_web.png` | Kotlin/Wasm web showcase deployed to Firebase Hosting; enables instant UI design sign-offs without Android Studio. |
+| **13** | **Act 5**: Tool 2: Remote Toggle (Zero-Risk UI Rollout) | `debug_tools_toggle_enabled.png` | Firebase Remote Config toggle architecture enabling instant cloud rollback and in-app QA/Artemis toggling. |
+| **14** | **Act 5**: Tool 3: Google Artemis (Multimodal Android Agent) | `side_by_side_summary_comparison_fixed.png` | Dual execution engines (Flash vs Pro) and **3-Tier Multi-Provider Fallback** (Gemini $\to$ OpenAI $\to$ Antigravity) ensuring 24/7 testing. |
+| **15** | **Act 5**: Deep Dive #1: Artemis A/B Visual Parity Diff | `side_by_side_own_account_final.png`<br/>`diff_visual_heatmap.png` | Pixel-by-pixel differential heatmap locking 25dp margins, card boundaries, and font baselines between XML & Compose. |
+| **16** | **Act 5**: Deep Dive #2: Artemis E2E Flow Verification | `artemis_e2e_verified_journey.png` | **Fresh Live Evidence**: Artemis fully navigating and verifying Form $\to$ Summary $\to$ Receipt on `Pixel_10_Pro_XL` (100% Pass). |
+| **17** | **Act 6**: The Results: Enterprise Engineering Impact | Impact Metrics Cards | 70% turnaround reduction, 0 production incidents, 74 unit tests, clean 4-part rebase, and 4 practical takeaways. |
+| **18** | **Closing**: Key Takeaways & Discussion (Q&A) | Closing Callout Card | Wrap up the 3 core pillars; open stage for audience discussion and engineering Q&A. |
+
+---
+
+## 🎤 Presenter & Speaker Guide
+
+### Timing & Stage Strategy
+- **Minutes 00:00 – 05:00 (Hook & Setting the Stage — Slides 1 to 4)**:
+  - *Tone*: Serious, high-stakes banking engineering.
+  - *Goal*: Establish empathy with developers wrestling with legacy XML monoliths while maintaining critical banking uptime.
+- **Minutes 05:00 – 12:00 (The Solution & Architecture — Slides 5 to 7)**:
+  - *Tone*: Systematic, architectural, demystifying AI.
+  - *Goal*: Teach the audience that LLMs need structured design systems and machine-readable skills, not open-ended chat prompts.
+- **Minutes 12:00 – 18:00 (Hero Case Studies — Slides 8 to 11)**:
+  - *Tone*: Concrete, visual, evidence-driven.
+  - *Goal*: Show the Glance AppWidget built by AI in 2 days and the clean 4-part modular rebase.
+- **Minutes 18:00 – 24:00 (Tooling & Artemis Deep Dives — Slides 12 to 16)**:
+  - *Tone*: Climax, tech excitement, cutting-edge innovation.
+  - *Goal*: Blow minds with Compose Designer Web on Wasm and Artemis autonomous physical device testing with differential heatmaps.
+- **Minutes 24:00 – 26:00 (Results & Closing — Slides 17 to 18)**:
+  - *Tone*: Inspiring, pragmatic call-to-action.
+  - *Goal*: Provide 4 clear takeaways teams can adopt immediately in their organizations.
+- **Minutes 26:00 – 35:00 (Q&A Session)**.
+
+### Anticipated Q&A Cheat Sheet
+1. **Q: Why didn't you migrate ViewModel/MVI at the exact same time as the UI?**
+   - *Answer*: *"Separation of concerns is safety. Migrating view hierarchies and state architectures simultaneously conflates rendering bugs with state bugs. By standardizing stateless Compose UI first and connecting to stable contracts, we guarantee zero business logic regression."*
+2. **Q: How does Artemis avoid breaking on dynamic data like balances and timestamps?**
+   - *Answer*: *"Artemis uses dynamic-first element locating (resource IDs, semantics, and accessibility nodes) backed by coordinate fallback. For visual diff heatmaps, Artemis masks dynamic text fields (like timestamps and random transaction IDs) while strictly auditing structural layout, paddings, and card elevations."*
+3. **Q: What if the Gemini API runs out of free tier quota during testing?**
+   - *Answer*: *"We implemented a 3-tier multi-provider fallback. If Gemini hits rate limits (HTTP 429), Artemis automatically fails over to OpenAI GPT-4o through our secondary gateway, and finally falls back to the local Antigravity driver. The test suite never stalls."*
+4. **Q: How do you handle Android 16 / SDK compatibility with Compose widgets?**
+   - *Answer*: *"In our Glance AppWidget case study, Android 16 introduced clip-path rendering crashes. Our AI agent analyzed the stack trace and implemented a deterministic workaround by prerendering vector drawables to in-memory ARGB bitmaps before submission to system RemoteViews."*
+
+---
+
+## 📦 Package File Manifest
+
+```
+presentation_handoff_package/
+├── HANDOFF.md                                    # This complete master playbook & context guide
+├── SLIDES.md                                     # Marp Markdown source for 18 keynote slides
+├── SPEAKER_NOTES.md                              # Word-for-word Indonesian presenter script
+├── Modernizing_Core_Banking_Compose_Migration.pptx # Offline PowerPoint presentation (1.74 MB)
+├── Modernizing_Core_Banking_Compose_Migration.pdf  # Offline PDF presentation (1.54 MB)
+└── assets/                                       # High-resolution visual screenshots & diagrams
+    ├── artemis_e2e_verified_journey.png          # 3-Screen verified transaction journey (Pixel 10 Pro XL)
+    ├── feature_migration_flow.png                # Blueprint diagram: Rekomendasi A 4-Part Linear Stack
+    ├── octo_widget_5x2.png                       # OCTO Widget 5x2 Multi-Bar launcher preview
+    ├── octo_widget_2x2.png                       # OCTO Widget 2x2 Compact Shortcut tile
+    ├── compose_own_account_fixed.png             # Target Compose Transfer Own Account screen
+    ├── compose_designer_web.png                  # Firebase Hosting Living Storybook on Kotlin/Wasm
+    ├── debug_tools_toggle_enabled.png            # In-App Debug Tools remote feature toggle switch
+    ├── side_by_side_own_account_final.png        # Physical device comparison: XML vs Compose
+    ├── diff_visual_heatmap.png                   # Pixel-by-pixel differential parity heatmap
+    ├── side_by_side_summary_comparison_fixed.png # Artemis physical verification on Summary Screen
+    ├── side_by_side_receipt_comparison.png       # Receipt Screen visual parity verification
+    ├── verified_form_own_account.png             # Artemis raw capture: Form Initial state
+    ├── verified_form_own_account_filled.png      # Artemis raw capture: Form Filled (IDR 50.000)
+    ├── verified_summary_own_account.png          # Artemis raw capture: Summary Screen
+    └── verified_receipt_own_account.png          # Artemis raw capture: Receipt Screen (Successful!)
+```
+
+---
+
+## 🛠️ Offline Presentation & Tooling Instructions
+
+### 1. Presenting with Google Slides (Recommended)
+Open the master presentation URL:
+`https://docs.google.com/presentation/d/1w-1q1ziUKTjVYxQ0pOKRH4CpOBCVyGqcz0lGglKZenk/edit`
+Click **"Slideshow"** (or press `Cmd + Shift + Enter` on macOS). All custom fonts, 16:9 layouts, and speaker notes are pre-configured.
+
+### 2. Presenting Offline with PowerPoint / Keynote
+Open `Modernizing_Core_Banking_Compose_Migration.pptx` in Microsoft PowerPoint or Apple Keynote. All slide layouts, background fills (`#100808`), and text styling are preserved.
+
+### 3. Rendering / Modifying via Marp CLI
+To build a local HTML presentation or regenerate PDFs locally using Marp:
+```bash
+# Install Marp CLI if not already installed
+npm install -g @marp-team/marp-cli
+
+# Preview live in browser with hot-reload
+marp -s docs/presentation/
+
+# Export to standalone HTML
+marp docs/presentation/SLIDES.md -o presentation.html
+```
+
+---
+
+## 🏷️ Technical SSoT References
+- **Branch locator**: `development` (`d418d22`, Release-3.4.0)
+- **Feature Stack**:
+  - Part 1: `refactor/own-account/part-1-baseline-fallback` (`073ec9744f0`)
+  - Part 2: `refactor/own-account/part-2-form-mvi-compose` (`318f6272fae`)
+  - Part 3: `refactor/own-account/part-3-form-integration-switch` (`75a58f8f19f`)
+  - Part 4: `refactor/own-account/part-4-summary-receipt` (`ab2d85d276c`)
+- **Unit Test Command**:
+  `./gradlew :feature:transfer:own-account:testStagingDebugUnitTest` (74 passed)
+- **Artemis MCP Configuration**:
+  `/Users/denir/RnD/artemis/config/artemis.jsonc` (OpenAI fallback enabled)
+- **SSoT Changelog**:
+  [`wiki/shared/05 - Changelog/SSoT Update Log.md`](file:///Users/denir/OCTO-mobile-android/wiki/shared/05%20-%20Changelog/SSoT%20Update%20Log.md)
