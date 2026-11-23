@@ -119,9 +119,7 @@ flowchart TD
 presentation_handoff_package/
 ├── HANDOFF.md                                    # This complete master playbook & context guide
 ├── SLIDES.md                                     # Marp Markdown source for 18 keynote slides
-├── SPEAKER_NOTES.md                              # Word-for-word Indonesian presenter script
-├── Modernizing_Core_Banking_Compose_Migration.pptx # Offline PowerPoint presentation (1.74 MB)
-├── Modernizing_Core_Banking_Compose_Migration.pdf  # Offline PDF presentation (1.54 MB)
+├── SPEAKER-NOTES.md                              # Word-for-word Indonesian presenter script
 └── assets/                                       # High-resolution visual screenshots & diagrams
     ├── artemis_e2e_verified_journey.png          # 3-Screen verified transaction journey (Pixel 10 Pro XL)
     ├── feature_migration_flow.png                # Blueprint diagram: Rekomendasi A 4-Part Linear Stack
@@ -149,20 +147,21 @@ Open the master presentation URL:
 `https://docs.google.com/presentation/d/1w-1q1ziUKTjVYxQ0pOKRH4CpOBCVyGqcz0lGglKZenk/edit`
 Click **"Slideshow"** (or press `Cmd + Shift + Enter` on macOS). All custom fonts, 16:9 layouts, and speaker notes are pre-configured.
 
-### 2. Presenting Offline with PowerPoint / Keynote
-Open `Modernizing_Core_Banking_Compose_Migration.pptx` in Microsoft PowerPoint or Apple Keynote. All slide layouts, background fills (`#100808`), and text styling are preserved.
-
-### 3. Rendering / Modifying via Marp CLI
-To build a local HTML presentation or regenerate PDFs locally using Marp:
+### 2. Rendering / Modifying via Marp CLI
+`SLIDES.md` is the only slide source. The PPTX and PDF files were removed because Marp builds both from it. Run these commands in the repo folder:
 ```bash
 # Install Marp CLI if not already installed
 npm install -g @marp-team/marp-cli
 
 # Preview live in browser with hot-reload
-marp -s docs/presentation/
+marp -s .
 
 # Export to standalone HTML
-marp docs/presentation/SLIDES.md -o presentation.html
+marp SLIDES.md -o presentation.html
+
+# Export to PDF or PowerPoint
+marp SLIDES.md --pdf
+marp SLIDES.md --pptx
 ```
 
 ---
@@ -185,7 +184,7 @@ marp docs/presentation/SLIDES.md -o presentation.html
 
 ## 📝 CFP Proposal: DevFest Bandung 2026
 
-Added 23 November 2026. The deck, speaker notes and PDF/PPTX are not changed yet. They still carry the old title and the bank name.
+Added 23 November 2026. The deck and the speaker notes are not changed yet. They still carry the old title and the bank name.
 
 ### Status
 - Target: DevFest Bandung 2026 (19 Dec 2026, éL Hotel Bandung), submitted through Sessionize.
@@ -229,10 +228,10 @@ Budi Oktaviyan is a Google Developer Expert (GDE) for Android.
 - The abstract promises the "800+ line XML screen" (slide 9) and the "report for the pull request" (slide 16). Keep both in the deck.
 - The 70% faster, zero incidents and 99.4% parity figures are not verified. They are not in the abstract.
 - Slide 7 says Artemis has zero reliance on resource IDs. Slide 4 requires an `automationTestTag` on every component. Fix one of them.
-- Slide 16 shows a recipient name, masked account numbers and a transaction ID. Replace them with dummy values.
+- Slide 16 shows a recipient name, a full destination account number and a transaction ID. Replace them with dummy values.
 
 ### Next steps
-1. Rename slide 1 and update the header of this file to the new title. Remove "Core Banking" and the bank name from `SLIDES.md`, `SPEAKER_NOTES.md`, the PPTX and the PDF.
+1. Rename slide 1 and update the header of this file to the new title. Remove "Core Banking" and the bank name from `SLIDES.md` and `SPEAKER-NOTES.md`.
 2. Trim the deck to fit 30 minutes including Q&A. The suggested cut is slides 3 to 6 and 11. Keep both case studies and the Artemis slides.
 3. Fix the items under "Claims to check".
 
@@ -243,21 +242,49 @@ Budi Oktaviyan is a Google Developer Expert (GDE) for Android.
 Written with the `mattpocock-skills:handoff` skill. A new session can start from here.
 
 ### Focus of the next session
-Update this file, the deck and the notes to match the final CFP. The CFP text, the decisions behind it, the claims to check and the next steps are in the section "CFP Proposal: DevFest Bandung 2026" above. Do not copy them again.
+Polish the slide journey and add an Artemis introduction (5W1H) before the use case. Brainstorm the new flow with the user first. Do not edit the slides until the user agrees on it.
 
 ### State
-- Done: the CFP title, description, bio and fields are final, and the CFP section above holds them.
-- Not done: the header of this file, `SLIDES.md`, `SPEAKER_NOTES.md`, the PPTX and the PDF still use the old title and name the bank.
-- Nothing is committed. Run `git status` before you start.
+- The CFP text is final. It is in "CFP Proposal: DevFest Bandung 2026" above. Do not copy it again.
+- The user committed all earlier changes. Run `git status` to confirm.
+- `SLIDES.md` and `SPEAKER-NOTES.md` still use the old title and name the bank. `SLIDES.md` has not changed since it was added.
 - Open question: the Sessionize page showed the call as closed on 31 Oct 2026. The user says it is open for him.
 
+### Findings from the deck review
+- **No Artemis introduction.** Slides 1 to 6 only show it as a tag and a footnote. Slide 7 lists four features (perception, planning, locating, verification) and never says what Artemis is. Slide 14 repeats how it works (Flash and Pro engines, model fallback). The audience is mostly students.
+- **Slides 7 and 14 overlap.** Make one of them the introduction and move the other next to the demos (slides 15 and 16).
+- **The use case comes late.** Six slides on the design system and executable skills come before the migration problem is shown in Artemis terms.
+- **Artemis 5W1H.** Source: https://github.com/google/artemis (read 23 Nov 2026). Read the page again before you use these facts.
+  - What: open-source Android automation that turns plain-language instructions into device actions.
+  - Who: the `google` GitHub organization, Apache 2.0. The page does not say whether it is an officially supported Google product, so the slide must not claim it.
+  - Where: real or emulated Android devices. It connects to IDE assistants over MCP. It installs an accessibility helper on the device.
+  - When: no release version is stated. The roadmap lists iOS support and Android Studio integration.
+  - Why: reliable automation of tests and everyday tasks. The 99%+ AndroidWorld result is the project's own claim.
+  - How: a model observes the screen, decides and acts in a loop. Flash is fast and reactive. Pro adds a Planner, an Operator and a read-only Checker. It needs Python 3.12+, ADB and a device or emulator.
+
+### Findings from the asset review
+Opened all 19 files in `assets/` on 24 November 2026.
+- **Counts.** The storybook screenshot shows 39 atoms and 91 molecules. Slides 3 and 5 say 31 and 59. No slide uses the storybook image.
+- **Architecture.** The debug tools screen says MVVM. The migration diagram and this file say MVI.
+- **Module name.** The diagram writes `:feature:transfer-own-account`. The deck writes `:feature:transfer:own-account`.
+- **Heatmap.** `diff_visual_heatmap.png` shows doubled text and shifted cards. It reads as "differences found", not a match. The side-by-side image is labelled "Pixel-Aligned Parity", but button gradients and card sizes still differ. This weakens the 99.4% claim on slide 17. A possible story is that the diff found real gaps and they were fixed. Verify before using it.
+- **Slide 9 image.** `compose_own_account_fixed.png` is an earlier state. It has no back arrow and uses the labels "Available Promo" and "Details", where the final screens say "Promo Available" and "Detail". Its caption says Pixel 8, but the image is 1344x2992 pixels. From memory, that matches a Pixel Pro XL and not a Pixel 8 (1080x2400). Check the device.
+- **Recipient names.** The same destination account number appears with two different recipient names across screenshots.
+- **Language.** The migration diagram and the designer web screenshot use Indonesian text. The designer screenshot shows an empty tool with no generated screen.
+- **Widget images.** They look like design previews, not device photos. The two `.webp` files copy the PNGs and are unused.
+- **Privacy.** The receipt screens show the bank logo. The summary and receipt screens show a full destination account number, a recipient name, a transaction ID and a reference number. The debug tools screen lists security tool names and internal tools. Ask the user, and Cyber, before showing any of these. Mask them or use dummy data.
+
+### How to continue
+The user plans to continue in a new chat inside a Claude Project. Add this file, `SLIDES.md` and `SPEAKER-NOTES.md` to the Project. Past chats are not searchable across the Project boundary, so this file is the only source of context.
+
 ### Rules from the user
-- Keep the bank name and the OCTO name out of the title, description and bio.
+- Keep the bank name and the OCTO name out of the CFP title, description and bio.
 - Make short, targeted edits. Do not rewrite whole files.
 - Ask questions as a numbered list, and give a recommended answer for each.
 - Run everything written for the user through the humanizer and no-ai-slop skills.
+- The "Claims to check before presenting" list in the CFP section above still applies to the slides.
 
 ### Suggested skills
-- `humanizer:humanizer` and `anthropic-skills:no-ai-slop` for all text.
-- `anthropic-skills:pptx` to edit the PPTX. Rebuild the PDF from `SLIDES.md` with Marp.
-- `mattpocock-skills:grilling` for questions to the user. The user runs `/mattpocock-skills:grill-me` and `/mattpocock-skills:wait-what` himself. The model cannot call them.
+- `mattpocock-skills:grilling` for the brainstorm. The user runs `/mattpocock-skills:grill-me`, `/mattpocock-skills:wait-what` and `/mattpocock-skills:handoff` himself. The model cannot call them.
+- `humanizer:humanizer` and `anthropic-skills:no-ai-slop` for all slide text.
+- `anthropic-skills:pptx` only if the user asks for a PPTX again. `SLIDES.md` is the Marp source.
