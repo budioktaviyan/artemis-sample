@@ -180,3 +180,84 @@ marp docs/presentation/SLIDES.md -o presentation.html
   `/Users/denir/RnD/artemis/config/artemis.jsonc` (OpenAI fallback enabled)
 - **SSoT Changelog**:
   [`wiki/shared/05 - Changelog/SSoT Update Log.md`](file:///Users/denir/OCTO-mobile-android/wiki/shared/05%20-%20Changelog/SSoT%20Update%20Log.md)
+
+---
+
+## 📝 CFP Proposal: DevFest Bandung 2026
+
+Added 23 November 2026. The deck, speaker notes and PDF/PPTX are not changed yet. They still carry the old title and the bank name.
+
+### Status
+- Target: DevFest Bandung 2026 (19 Dec 2026, éL Hotel Bandung), submitted through Sessionize.
+- The Sessionize page showed the call as closed on 31 Oct 2026 when we fetched it. Budi says it is still open for him. Confirm the submission goes through.
+- The talk was a keynote in this package. For Bandung it is a 30 minute Session, Developer Track.
+
+### Final CFP text
+
+**Title**
+Testing Jetpack Compose Migration with Google Artemis: Lessons from a Mobile Banking App
+
+**Description**
+Jetpack Compose is Android's modern way to build screens, and we are moving a large mobile banking app to it from XML views. Every migrated screen has to look and behave like the old one. Checking that by hand on many devices is slow, and scripted UI tests tend to break when IDs or layouts change.
+
+This talk shares what we learned using Artemis, Google's open-source agent that turns plain-language instructions into Android actions, to verify the migration on real phones. Our example is a money transfer feature that started as an 800+ line XML screen. I'll show how a remote toggle lets Artemis open the old and new versions of the same screen, how we compare the two with a step we built around Artemis, and how it runs the full flow from form to summary to receipt and writes a report for the pull request.
+
+I'll also cover where Artemis needed help, such as balances and timestamps that change on every run, and what we would do differently.
+
+You'll leave with a practical way to check a UI migration with an AI agent, and a realistic sense of what it can and cannot do today.
+
+**Bio (bio field only)**
+Budi Oktaviyan is a Google Developer Expert (GDE) for Android.
+
+**Fields**
+- Track: Developer Track
+- Topic: GenAI & AI Agents
+- Format: Session, 30 minutes including Q&A (about 22 minutes of talking)
+- Level: Intermediate
+- Language: English
+
+### Decisions
+- The old title said "Core Banking", which is wrong. OCTO is a mobile banking app.
+- "Migration" comes first in the title, so it reads as testing the move from XML and not testing Compose itself.
+- The "x" in an earlier draft was dropped. Students may not know what it means.
+- The bank name and the OCTO name stay out of the title, the description and the bio. Only the GDE role appears, and only in the bio.
+- The audience is mostly students, according to Budi. The Bandung site reports 64.94% professionals for 2025, so ask the organizer for the 2026 split.
+- The organizers want lessons learned and no sales pitch. The abstract does not promise a sample repo.
+
+### Claims to check before presenting
+- The Artemis repo page lists Gemini, Claude and Qwen as models. It does not mention pixel heatmaps or an OpenAI and Antigravity fallback chain. The abstract calls the comparison "a step we built around Artemis" and leaves the fallback chain out. Confirm this and fix slide 14 and Q&A answer 3.
+- The abstract promises the "800+ line XML screen" (slide 9) and the "report for the pull request" (slide 16). Keep both in the deck.
+- The 70% faster, zero incidents and 99.4% parity figures are not verified. They are not in the abstract.
+- Slide 7 says Artemis has zero reliance on resource IDs. Slide 4 requires an `automationTestTag` on every component. Fix one of them.
+- Slide 16 shows a recipient name, masked account numbers and a transaction ID. Replace them with dummy values.
+
+### Next steps
+1. Rename slide 1 and update the header of this file to the new title. Remove "Core Banking" and the bank name from `SLIDES.md`, `SPEAKER_NOTES.md`, the PPTX and the PDF.
+2. Trim the deck to fit 30 minutes including Q&A. The suggested cut is slides 3 to 6 and 11. Keep both case studies and the Artemis slides.
+3. Fix the items under "Claims to check".
+
+---
+
+## 🔄 Session Handoff (24 November 2026)
+
+Written with the `mattpocock-skills:handoff` skill. A new session can start from here.
+
+### Focus of the next session
+Update this file, the deck and the notes to match the final CFP. The CFP text, the decisions behind it, the claims to check and the next steps are in the section "CFP Proposal: DevFest Bandung 2026" above. Do not copy them again.
+
+### State
+- Done: the CFP title, description, bio and fields are final, and the CFP section above holds them.
+- Not done: the header of this file, `SLIDES.md`, `SPEAKER_NOTES.md`, the PPTX and the PDF still use the old title and name the bank.
+- Nothing is committed. Run `git status` before you start.
+- Open question: the Sessionize page showed the call as closed on 31 Oct 2026. The user says it is open for him.
+
+### Rules from the user
+- Keep the bank name and the OCTO name out of the title, description and bio.
+- Make short, targeted edits. Do not rewrite whole files.
+- Ask questions as a numbered list, and give a recommended answer for each.
+- Run everything written for the user through the humanizer and no-ai-slop skills.
+
+### Suggested skills
+- `humanizer:humanizer` and `anthropic-skills:no-ai-slop` for all text.
+- `anthropic-skills:pptx` to edit the PPTX. Rebuild the PDF from `SLIDES.md` with Marp.
+- `mattpocock-skills:grilling` for questions to the user. The user runs `/mattpocock-skills:grill-me` and `/mattpocock-skills:wait-what` himself. The model cannot call them.
