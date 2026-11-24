@@ -117,7 +117,7 @@ flowchart TD
 
 ```
 presentation_handoff_package/
-├── HANDOFF.md                                    # This complete master playbook & context guide
+├── CONTEXT.md                                    # This complete master playbook & context guide (was HANDOFF.md)
 ├── SLIDES.md                                     # Marp Markdown source for 18 keynote slides
 ├── SPEAKER-NOTES.md                              # Word-for-word Indonesian presenter script
 └── assets/                                       # High-resolution visual screenshots & diagrams
@@ -288,3 +288,142 @@ The user plans to continue in a new chat inside a Claude Project. Add this file,
 - `mattpocock-skills:grilling` for the brainstorm. The user runs `/mattpocock-skills:grill-me`, `/mattpocock-skills:wait-what` and `/mattpocock-skills:handoff` himself. The model cannot call them.
 - `humanizer:humanizer` and `anthropic-skills:no-ai-slop` for all slide text.
 - `anthropic-skills:pptx` only if the user asks for a PPTX again. `SLIDES.md` is the Marp source.
+
+---
+
+## 🎨 Canva Template Conversion (24 November 2026)
+
+- Canva design: DevFest Slide Template (id DAHb0pxffkU), 67 slides, 1920 x 1080. Source: DEVFEST-SLIDE-TEMPLATE.pdf (kept until the owner is satisfied).
+- Slides 1 to 49 are native, editable shapes. Slides 50 to 55 are settled and must not be changed. Slides 56 to 65 are device/render pictures; 66 logo library; 67 flags.
+- Font: JetBrains Mono everywhere, on purpose (the PDF used another face).
+- Arrows: thin shapes are stretched by Canva to an 8 px (line) or 14 px (head) minimum, so their paths are drawn inside those boxes. Verified straight on slides 40 to 47.
+- Wordmark and GDG logo are the only pictures. GDG logo is at x 1417, y 894 on every full-card slide.
+- Manual checks left: slide 16 annotation font, slide 45 "Bridge Caption" font, three missing captions on slide 44, section number weight.
+
+Full description of the template: `DEVFEST-SLIDE-TEMPLATE.md`.
+
+### Review against the PDF (24 November 2026)
+- Full slide-by-slide review done. Slides 26, 27, 28, 37, 38, 44, 48, 49 were realigned to the PDF. Slides 39-43, 45-47, 56-65 already matched.
+- Slides 50-55 are extras with no PDF page. They were not edited.
+- Manual items left: slide 16 annotation font; slide 45 "Bridge Caption" font; slide 44 four new texts need JetBrains Mono and padding; section number weight.
+- Open differences: see "Differences from the PDF (baseline)" in DEVFEST-SLIDE-TEMPLATE.md.
+
+### Review follow-up (24 November 2026)
+Slides 25 and 67 are now realigned to the PDF. Remaining differences and manual items are listed in DEVFEST-SLIDE-TEMPLATE.md under "Update (24 November 2026, later)".
+
+## Update (24 November 2026, final numbering)
+
+- The Color & Typography slide is now Canva slide 1, in the PDF position (PDF page 3 maps to Canva 2 onward). The former slides 1-48 are now 2-49. The divider pages (PDF pages 1 and 2) stay omitted on purpose. Slides 50-67 keep their numbers.
+- Canva slide notes (template guidance, not `SPEAKER-NOTES.md`): the trailing number on each note equals its slide number. Slides 50-55 were not touched. Slides 56-65 have no notes.
+- Fixed to match the PDF: slide 1 logo (picture captured from the PDF, fitted), slide 66 Google logo sheet (picture captured from the PDF), slide 45 captions (formerly 44), slide 26 collage (formerly 25), slide 67 title text.
+- Still different from the PDF, by agreement or pending a manual step:
+  - Font is JetBrains Mono everywhere (agreed). Subhead size risk accepted.
+  - Photos are pink "Right click and replace image" placeholders (agreed).
+  - Slide 67 page background is #f0f0f0; the PDF is white (manual step).
+  - Fixed by hand in Canva (24 November 2026): slide 17 sub-bullets (smaller size, 1.5 spacing), and all text that had the default font (slide 45 captions, slide 46 "Bridge Caption") now uses JetBrains Mono through Canva's "Change all" font swap.
+  - Section numbers (01-05, slides 6-10): the PDF uses a very thin weight. The JetBrains Mono in this Canva design offers only Regular, Medium, Bold and ExtraBold, so the numbers stay Regular. Accepted difference.
+
+Update (24 November 2026, full 67-slide pass against the PDF):
+- Slide 67: flag grid resized to match the PDF and swapped to a high-resolution picture. Background is white. Exports look slightly softer than the editor at 100% zoom (accepted).
+- Slide 17: pink annotation labels now 24px bold, centred.
+- Slide 29 (presenter number slide, PDF page 36): "Use more than" and "Of this number slide" set to 61px dark text, "50%" set to 278px, positions matched to the PDF.
+- Full pass result: all other structural slides match the PDF layout. Remaining differences are the agreed ones (JetBrains Mono, pink image placeholders, Regular section numbers on slides 6-10).
+- Known open difference: slides 29 and similar presenter slides use the stacked GDG logo, the PDF shows the horizontal one. Slide 6 title and subhead look smaller than the PDF (JetBrains Mono is wider; subhead size accepted).
+- Second review (24 November 2026): slide 66 now has a white backdrop with no card, title top-left and logo sheet resized to the PDF (the white backdrop is a full-page rectangle, not the page background). Slide 28 picture placeholder is now the rounded inset frame from the PDF and the quote is 60px, repositioned.
+- Still different from the PDF: some titles/subheads (not chart text, which is now at PDF size) are smaller than the PDF because JetBrains Mono is wider; slide 2 title line spacing is looser; slide 42 arrow directions not checked at full size; horizontal GDG logo on presenter slides 28-29.
+- Third pass (24 November 2026): slide 2 title line height tightened to 1.25. Slides 28 and 29 now use the horizontal GDG logo cropped from the PDF (PDF page 36). Slide 42 arrow directions checked and correct. Chart label sizes on slides 42-49 checked in the Canva editor and match the PDF closely (an earlier low-resolution export had made them look smaller).
+- Still open: slide 17 main bullets have even spacing, the PDF has extra space between bullets (the Canva tools cannot set space after a paragraph; needs the desktop app). Titles and subheads on the section slides wrap differently because JetBrains Mono is wider.
+- Correction (24 November 2026): slides 28 and 29 use the same GDG logo image as slide 1 (same size and position), not a cropped copy from the PDF.
+
+## Connector / elbow line audit (slides 41-49)
+- Slide 49: 8 connector lines shortened so each stops at its card edge and at the arrow band (they ran into the cards because the text boxes are smaller than the card shapes).
+- Slides 41-48 checked in full-size exports: every line starts or ends at a card edge or in the gap between cards. No line crosses a card, label or text. Slide 48 crossing lines are intentional (same as PDF) and stay clear of the Short Label boxes. Slide 46 elbows run in the gaps between rows/columns.
+- No other slides have connector lines.
+
+## Section slide title wrapping (slides 6-10)
+- Title line breaks now match the PDF on all five section slides. Font size unchanged.
+- Slides 7, 8, 9: title box made NARROWER (1090 -> 900, 900, 950 px) because JetBrains Mono fit more words per line than the PDF's setup, not fewer. Slides 6 and 10 already matched.
+- Subheads already matched the PDF.
+
+## Slide 66 background (24 November 2026)
+- Done in the Canva desktop app: the full-page white rectangle is deleted and the page background is now white (real page background). The earlier workaround is gone.
+
+## Slide 17 bullet spacing (24 November 2026)
+- Checked in the Canva desktop app: the text Spacing panel and "More settings" only have letter spacing and line spacing. There is NO paragraph ("space after") control.
+- PDF: line pitch 92 px inside a bullet, 119 px between bullets. Canva: one even line spacing (2.0 x 50 px = 100 px). Cannot match both. Left unchanged. Accepted difference.
+
+## Slide 17 bullet spacing: workaround done (24 November 2026)
+- Canva has no paragraph "space after". Workaround: main bullets use line spacing 1.84 (92 px, same as PDF inside a bullet). A thin empty non-bullet line (line spacing 0.55, about 27 px) sits between main bullets. Gap between bullets is now about 119 px, as in the PDF.
+- Text is unchanged. When editing slide 17, keep the three empty spacer lines: do not delete them, do not type in them. Sub bullets unchanged (1.5).
+- This replaces the earlier "accepted difference" note for slide 17.
+
+## Chart text size in Canva PDF export (24 November 2026)
+- Exported Canva slides 42, 43, 45, 46 as PDF and compared per-character word widths with the original PDF (pages 50, 51, 53, 54).
+- Result: chart text sizes match within about 5% (titles about 31 px/char vs 33; labels about 19.8 vs 19.6). No shrinking in the export, so the earlier concern is not reproduced.
+- Only difference found: slide 43 "Short Label" text was about 8% smaller per character (25.2 vs 27.5 px). Fixed later, see "Chart text now at PDF size".
+
+## Slide 17 bullet spacing: final alignment (24 November 2026)
+- Measured Canva export vs PDF page 22 text-row positions. Main bullet pitch already matched (118/92/119/119 px) but the whole box sat about 18 px too high, and sub-bullet pitch was 48 px vs 64 px in the PDF.
+- Fix: text box top 160 to 178; sub-bullets (both lines) line spacing 1.5 to 2.0 in the desktop app.
+- Result: main bullets within about 5 px of the PDF, sub-bullets pitch 64 px (equal), gap from last main bullet to first sub-bullet about 7 px short. Remaining difference accepted.
+- Not matched (Canva list indent): bullet-to-text gap is narrower than the PDF (about 32 px vs 67 px main, 24 vs 60 sub).
+- Follow-up (24 November 2026): added a fourth spacer paragraph (non-bullet, font 10, line spacing 0.5) between "Bullets should have 1.5 line spacing" and the sub-bullets. Now every text row on slide 17 sits a consistent 4-5 px from the PDF. Keep all four spacer lines. Bullet-to-text indent gap cannot be changed: Canva has no list indent control (checked Advanced settings).
+
+## Full 67-slide pass vs PDF (24 November 2026)
+- Exported Canva as one PDF and compared every slide with its PDF page (contact sheets).
+- Slides 1-39 and 56-67: match the PDF apart from agreed differences (JetBrains Mono, pink photo placeholders).
+- Chart slides 41-49: arrowheads are about half the size of the PDF (Canva 9x14 px vs PDF about 19x27 px) and stop about 4 px short of the box edge. Fix pattern: resize arrowhead shape to 19x27 and position so the tip touches the target box (down arrow: top = box top - 27, left = centre x - 9.5). Done on slide 43 only. Still to do: slides 41, 42, 44, 45, 46, 47, 48, 49.
+- Chart text smaller than the PDF: no longer an accepted difference. Reversed, see "Chart text now at PDF size" below.
+
+## Chart arrowheads: fixed to PDF size (done)
+Arrowheads on chart slides now match the PDF size (about 19x27 px for down/up, 26x27 for left/right, about 2x for the diagonal ones on slide 48), tips kept on the target.
+- Fixed and committed: slides 41, 42, 43, 45, 46, 48.
+- Slides 44, 47, 49 have no arrowheads (49 is one big arrow shape), so nothing to change.
+- Recipe: resize to the PDF size, then reposition so the tip stays on the target box edge. Connector lines are separate 3 px rectangles and were left unchanged.
+
+## Chart text now at PDF size (done, 24 November 2026)
+
+- Slides 41-49 chart and label text raised to the PDF sizes (PDF pt x 2.6667): titles 67 px, captions 59 / 40 px, column and group labels 37 px, "Short Label" 40 px (slide 43: 56 px), steps and nodes 40 px, "Bridge Caption" 27 px, "No" 35 px, years 53 px, slide 41 note 16 px.
+- Text shapes were widened about their centre (left aligned captions widen to the right) so the wider JetBrains Mono text does not wrap or leave its box. Box and arrow positions were not changed. Thumbnails of each slide checked: no overflow.
+
+## Slide 48 arrowheads and section titles (25 November 2026)
+
+- Slide 48: the six diagonal arrowheads were moved about 5 px along their lines toward the tips, to close the tip gap to the PDF (checked in the thumbnail, no other change).
+- Section slides 6-14: titles stay 80 px and subheads 32 px (PDF is about 96 px and 43 px). The 5-line titles would overflow their box at 96 px in JetBrains Mono, and the same title must look the same on every section slide, so this stays an accepted difference.
+
+## Full review against the PDF (25 November 2026)
+
+- Exported Canva as PDF and compared every slide with its PDF page (contact sheets plus text matching). Layouts, positions, colours, arrows and the chart/label sizes match, apart from the agreed differences.
+- Slide 43: title was 52 px, now 67 px like the other chart slides (box widened to 740 px).
+- New slide 28: the PDF has two presenter quote slides (page 34 full-bleed image, page 35 rounded image) and Canva only had the rounded one. Slide 28 is now the full-bleed version (PDF page 34, made by duplicating the old slide 28 and changing the image shape). The rounded version moved to slide 29. Every slide from the old 29 onward moved up by one: the deck now has 68 slides.
+- (Superseded on 25 November 2026: speaker-note numbers are now correct on every slide.)
+- PDF pages 33 (half screen speaker text), 19, 4, 18, 58 and 69 are instruction or divider pages and stay omitted.
+
+## Slide 17 bullet gap fixed (25 November 2026)
+- Spacer paragraph before the sub-bullets raised from 10 pt to 20 pt in the Canva desktop app.
+- Export check: sub-bullet rows now at 749.5 / 813.5 px; PDF has 749 / 813.3. Slide 17 is no longer an accepted difference.
+
+## Speaker-note numbers fixed (25 November 2026)
+- Notes in Canva now end with the slide's own number on every slide (slides 29–56, 67, 68 renumbered, including the extras 51–56 at the user's request).
+- SLIDES.md and SPEAKER-NOTES.md were not touched.
+
+## PDF-to-Canva page map (25 November 2026)
+- PDF has 71 pages. Nine are not in Canva: 1 (directions), 2, 4, 18, 33, 48, 58, 69 (dividers) and 19 (instruction). Page 48 ("Charts" divider) was missing from the earlier list of omissions.
+- 71 - 9 = 62 PDF pages map to 62 Canva slides: PDF 3 -> 1, 5-8 -> 2-5, 9-17 -> 6-14, 20-32 -> 15-27, 34-47 -> 28-41, 49-57 -> 42-50, 59-68 -> 57-66, 70-71 -> 67-68.
+- Canva slides 51-56 are the 6 extras (old device-frame slides). 62 + 6 = 68. No gap.
+
+## Guide pages added to Canva (25 November 2026, user's request)
+- User reversed the earlier agreement: PDF page 1 (Directions for use), 19 (Full screen slides) and 33 (Half screen speaker) are now in Canva as pink guide slides (bg #fce8e6, text #d93025, JetBrains Mono).
+- Canva order: slide 1 Directions, slide 16 Full screen slides, slide 30 Half screen speaker. Canva now has 71 slides.
+- Speaker notes renumbered for all slides (notes end with the slide's own number). Old slide numbers in this file before this section are now +1 (slides 2-15), +2 (16-29 old 15-27), +3 (after the new slide 30).
+- Differences from PDF: heading on slide 30 is not bold (one text block); slide 1 NOTE: is not bold; the "Keep text above this line:" label and red line on PDF page 1 were not added; the dog photo on slide 30 is the usual pink "Right click and replace image" box.
+- Still omitted: the six divider pages 2, 4, 18, 48, 58, 69.
+- New map: PDF 1->1, 3->2, 5-17->3-15, 19->16, 20-32->17-29, 33->30, 34-47->31-44, 49-57->45-53, 59-68->60-69, 70-71->70-71. Extras are Canva 54-59.
+
+## Current Canva state (25 November 2026, final)
+- Canva has 71 slides. Slide numbers in sections above this one are historical. Use the PDF-to-Canva map in the previous section and DEVFEST-SLIDE-TEMPLATE.md, which was rewritten to the current numbering.
+- All speaker notes were read back: every note ends with its own slide number (slides 1-59, 70, 71; slides 60-69 are the Google device pictures and have no notes, as before).
+- DEVFEST-SLIDE-TEMPLATE.md synced: slide count, inventory, arrow slide numbers, PDF map and differences list. SLIDES.md and SPEAKER-NOTES.md were not touched.
+
+## Source PDF removed (25 November 2026)
+- The user deleted DEVFEST-SLIDE-TEMPLATE.pdf. Canva (71 slides) is now the only reference for the template. Mentions of the PDF in the sections above are historical.
