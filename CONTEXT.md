@@ -1,6 +1,5 @@
 # 📋 Keynote Handoff & Presentation Playbook
-## Modernizing Core Banking UI at Scale
-### Jetpack Compose UI Modernization & Google Artemis Autonomous Visual Parity
+## Testing Jetpack Compose Migration with Google Artemis: Lessons from a Mobile Banking App
 
 > **Event**: DevFest Indonesia Keynote Presentation  
 > **Speaker / Presenter**: Senior Android Software Engineer & Technical Architect (CIMB Niaga OCTO Mobile)  
@@ -13,7 +12,7 @@
 
 ## 🎯 Executive Summary & Context
 
-This handoff package contains the complete technical narrative, visual assets, speaker notes, and presentation slides for the keynote **"Modernizing Core Banking UI at Scale"**. 
+This handoff package contains the complete technical narrative, visual assets, speaker notes, and presentation slides for the keynote **"Testing Jetpack Compose Migration with Google Artemis: Lessons from a Mobile Banking App"**. 
 
 In high-consequence core banking applications like **CIMB Niaga OCTO Mobile** (`[OMO]` & `[SYA]`), modernizing from legacy Android XML views to **Jetpack Compose** cannot follow the loose, trial-and-error approach common in greenfield startups. With millions of active users, zero-downtime requirements, strict banking compliance, and an 18+ GB RAM monorepo, visual regressions or state flickers destroy customer trust.
 
@@ -60,7 +59,7 @@ flowchart TD
 
 | Slide | Act & Title | Visual Assets | Core Message & Presenter Goal |
 | :---: | :--- | :--- | :--- |
-| **01** | **Title**: Modernizing Core Banking UI at Scale | Cover Layout (DevFest Theme) | Set the tone: High-stakes banking engineering meet modern Jetpack Compose and cutting-edge autonomous AI. |
+| **01** | **Title**: Testing Jetpack Compose Migration with Google Artemis: Lessons from a Mobile Banking App | Cover Layout (DevFest Theme) | Set the tone: High-stakes banking engineering meet modern Jetpack Compose and cutting-edge autonomous AI. |
 | **02** | **Setting the Stage**: Enterprise Scale & XML Bottlenecks | Dual-Card Comparison | Contrast millions of daily transactions with 5–8 levels of nested legacy XML, layout inflation latency, and UI flickering. |
 | **03** | **Act 1**: The UI Migration Paradox & OctoInk North Star | OctoInk Token Blueprint | The developer desire for Compose vs banking demand for zero regression; resolved by 31 Atoms & 59 Molecules. |
 | **04** | **Act 1**: UI Architecture Guardrails: Stateless & Multi-Preview | Multi-Preview Code Block | Emphasize pure stateless UI composables, slot API, and Multi-Preview matrix for theme and font scale validation. |
@@ -231,7 +230,7 @@ Budi Oktaviyan is a Google Developer Expert (GDE) for Android.
 - Slide 16 shows a recipient name, a full destination account number and a transaction ID. Replace them with dummy values.
 
 ### Next steps
-1. Rename slide 1 and update the header of this file to the new title. Remove "Core Banking" and the bank name from `SLIDES.md` and `SPEAKER-NOTES.md`.
+1. Done (25 November 2026): the title is now the Final CFP title in the header and slide table of this file, on slide 1 of `SLIDES.md`, and in the header and opening script of `SPEAKER-NOTES.md`. Still open: remove "Core Banking" and the bank name from the rest of `SLIDES.md` and `SPEAKER-NOTES.md`. The old subtitle was removed from slide 1 and the header on 25 November 2026, and the slide 1 subtitle block (DevFest Indonesia, presenter line, team line) was removed too.
 2. Trim the deck to fit 30 minutes including Q&A. The suggested cut is slides 3 to 6 and 11. Keep both case studies and the Artemis slides.
 3. Fix the items under "Claims to check".
 

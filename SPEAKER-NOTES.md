@@ -1,5 +1,5 @@
 # Panduan Lengkap Presenter (Speaker Notes & Script)
-## Modernizing Core Banking UI at Scale: Jetpack Compose UI Modernization & Google Artemis Autonomous Visual Parity
+## Testing Jetpack Compose Migration with Google Artemis: Lessons from a Mobile Banking App
 **Acara:** DevFest Indonesia  
 **Presenter:** Android Developer Expert (CIMB Niaga OCTO Mobile)  
 **Target Durasi:** 30 - 35 Menit (18 Slide Compact Format: ~1.5 - 2 Menit per Slide + Q&A)
@@ -25,7 +25,7 @@
 #### 🎙️ Naskah Presenter:
 > "Halo semuanya, selamat pagi/siang rekan-rekan developer di DevFest Indonesia! Senang sekali bisa berdiri di panggung ini bersama teman-teman komunitas Android enthusiast hari ini.
 >
-> Hari ini kita akan membahas sebuah topik yang menjadi kegelisahan sekaligus impian banyak mobile engineer di industri: **Modernisasi UI Aplikasi Skala Besar**. Judul sesi kita adalah: *Modernizing Core Banking UI at Scale: Jetpack Compose UI Modernization & Google Artemis Autonomous Visual Parity*.
+> Hari ini kita akan membahas sebuah topik yang menjadi kegelisahan sekaligus impian banyak mobile engineer di industri: **Modernisasi UI Aplikasi Skala Besar**. Judul sesi kita adalah: *Testing Jetpack Compose Migration with Google Artemis: Lessons from a Mobile Banking App*.
 >
 > Di panggung ini, saya ingin membagikan kisah nyata dan *engineering journey* kami di CIMB Niaga OCTO Mobile—bagaimana kami mentransformasi ratusan layar legacy XML menjadi modern Jetpack Compose dengan bantuan AI Executable Skills, dan bagaimana kami memvalidasi paritas visualnya secara otonom menggunakan Google Artemis di perangkat fisik Android nyata tanpa script testing yang rapuh."
 

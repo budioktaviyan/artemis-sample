@@ -97,14 +97,7 @@ style: |
 
 <!-- Slide 1: Title -->
 <!-- _class: lead-slide -->
-# Modernizing Core Banking UI at Scale
-### Jetpack Compose UI Modernization & Google Artemis Autonomous Visual Parity
-
-<br/>
-
-**DevFest Indonesia**
-Presented by **Android Developer Expert**
-*CIMB Niaga OCTO Mobile Engineering Team*
+# Testing Jetpack Compose Migration with Google Artemis: Lessons from a Mobile Banking App
 
 <br/>
 
