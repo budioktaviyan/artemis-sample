@@ -1,6 +1,6 @@
 # DevFest Slide Template (Canva)
 
-Canva presentation, 16:9, 1920 x 1080 px, 71 slides. Canva design name: **DevFest Slide Template**. Converted from the Google Slides DevFest template on 2026-11-24. The Directions page and the two Instruction pages of the original are kept as pink guide slides (1, 16, 30). The six pink divider pages are not part of the template. Design tokens: `DESIGN.md`.
+Canva presentation, 16:9, 1920 x 1080 px, 71 slides. Canva design name: **DevFest Slide Template**. Converted from the original DevFest template on 2026-11-24. The Directions page and the two Instruction pages of the original are kept as pink guide slides (1, 16, 30). The six pink divider pages are not part of the template. Design tokens: `DESIGN.md`.
 
 This file describes the template as it exists in Canva today. If you change the Canva design, update this file with it.
 
@@ -77,10 +77,10 @@ Sizes are about 10% below the Google original because monospace glyphs are wider
 
 ## Logos
 
-- Full-card slides use the notched card outline from the Google Slides original. Title slides notch the top-left corner (DevFest braces logo plus "Editable Location" pill) and every full-card slide notches the bottom-right corner (Google Developer Groups "<>" logo).
+- Full-card slides use the notched card outline from the original template. Title slides notch the top-left corner (DevFest braces logo plus "Editable Location" pill) and every full-card slide notches the bottom-right corner (Google Developer Groups "<>" logo).
 - Color section slides, statement slides and the quote-over-image slide also carry the DevFest logo with the editable location pill.
 - Half-screen slides use a plain rounded card with a small GDG logo at the bottom left.
-- The logos are the original artwork cut from the Google Slides export as transparent PNGs. Swap in official assets when available.
+- The logos are the artwork cut from the original template export as transparent PNGs. Swap in official assets when available.
 
 ## Decorations
 
@@ -165,7 +165,7 @@ Chart slides use the Off-White background with no card, a bold title at the top 
 - Canva cannot glue a line to a shape, so every arrow is a native filled shape: a shaft plus a chevron head. Shafts are exactly horizontal or vertical (3 px thick) on slides 45 to 52, and heads are aligned to the shaft. Canva enforces a minimum box of 8 px (lines) and 14 px (heads) and stretches a shape's path into that box, so each of these shapes uses a path drawn inside its own box. Do not resize a shaft by hand; move it or replace it with a copy.
 - Black arrows are on slides 45 and 48; colored arrows (blue `#4285f4`, green `#34a853`, orange `#f9ab00`, red `#ea4235`) are on slides 46, 47 and 49 to 52. Slide 52 has diagonal green arrows from the items to the labels, as in the PDF.
 - If you move a box, move its arrows with it: select both, then group with Cmd+G.
-- **Timeline (slide 53)** follows the Google Slides original instead: a full-bleed pastel-blue arrow bar with a chevron head and a 3 px outline, plain thin stems from each caption to the bar (no arrowheads, drawn behind the bar and boxes so the joins are seamless), nine staggered captions (Caption 2 to 4 yellow and Caption 5 pink above the bar, Caption 6 to 9 green below), and the years 2012 to 2020 on the bar.
+- **Timeline (slide 53)** follows the original template instead: a full-bleed pastel-blue arrow bar with a chevron head and a 3 px outline, plain thin stems from each caption to the bar (no arrowheads, drawn behind the bar and boxes so the joins are seamless), nine staggered captions (Caption 2 to 4 yellow and Caption 5 pink above the bar, Caption 6 to 9 green below), and the years 2012 to 2020 on the bar.
 
 ## PDF-to-Canva map
 

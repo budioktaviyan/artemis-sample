@@ -4,6 +4,8 @@ CIMB Niaga · v0.1.0-beta.2 (beta) · Figma export 2026-11-03
 
 > **Local change (2026-11-24):** typography was switched from Open Sans to JetBrains Mono Nerd Font Mono for the DevFest slide template (Canva uses the glyph-compatible built-in JetBrains Mono). Sizes and line heights in the Typography table were reduced by about 10% for monospace width. If OCTO regenerates this file from Figma, re-apply this change.
 
+> **Local change (2026-12-10):** added the "Code blocks (slides)" section, Budi's preference for code on DevFest slides. It is not in the OCTO Figma file; if OCTO regenerates this file, re-apply it.
+
 The foundation covers the colors, typography, spacing, radius, shadows, and gradients shared by Design, Android, iOS, and Web. Names and values are the same everywhere, so teams no longer have to translate between them.
 
 ## Principles
@@ -438,6 +440,26 @@ Seven gradients. Every stop references a semantic token, so colors follow when a
 | `brand/default` | 135° | 0% `bg/brand/default` (#F55753); 100% `bg/brand/bold` (#AB0000) | `var(--octo-gradient-brand-default)` | `octoGradientBrandDefault` | `OCTO.gradientBrandDefault` |
 | `brand/bold` | 135° | 0% `bg/brand/default` (#F55753); 100% `bg/brand/bolder` (#780000) | `var(--octo-gradient-brand-bold)` | `octoGradientBrandBold` | `OCTO.gradientBrandBold` |
 | `brand/bolder` | 135° | 0% `bg/brand/bold` (#AB0000); 100% `bg/brand/bolder` (#780000) | `var(--octo-gradient-brand-bolder)` | `octoGradientBrandBolder` | `OCTO.gradientBrandBolder` |
+
+## Code blocks (slides)
+
+Code on slides uses a Monokai-style theme, not the semantic tokens above (Budi's preference, 10 Dec 2026). It applies to code blocks only; every other slide element keeps the semantic tokens. Values as used on the DevFest deck (Canva 9 and 17):
+
+| Role | Value | Contrast on #272822 |
+|---|---|---|
+| Block background | `#272822` | |
+| Block border | `#1E1E1E`, about 3.7 px, same rounded shape as other cards | |
+| Default text, punctuation | `#F8F8F2` | 13.9:1 |
+| Comments | `#959077` | 4.6:1 |
+| Annotations (`@Preview`, `@Composable`), function and type names | `#A6E22E` | 9.6:1 |
+| Operators and control keywords (`=`, `::`, `if`, `else`) | `#FF4689` | 4.6:1 |
+| Strings | `#E6DB74` | 10.4:1 |
+| Declaration keywords and literals (`fun`, `private fun`, `class`, `true`) | `#66D9EF` | 9.0:1 |
+| Numbers (`1.5f`) | `#AE81FF` | 5.2:1 |
+
+- Font: JetBrains Mono, regular weight, 22 to 26 px on a 1920 x 1080 slide; keep indentation with spaces.
+- Every color passes 4.5:1 on the background.
+- Bold and the full-stop rule for slide text do not apply inside code.
 
 ## Usage
 

@@ -1,252 +1,173 @@
-# Panduan Lengkap Presenter (Speaker Notes & Script)
+# Speaker notes
 ## Testing Jetpack Compose Migration with Google Artemis: Lessons from a Mobile Banking App
-**Acara:** DevFest Indonesia  
-**Presenter:** Android Developer Expert (CIMB Niaga OCTO Mobile)  
-**Target Durasi:** 30 - 35 Menit (18 Slide Compact Format: ~1.5 - 2 Menit per Slide + Q&A)
+**Event:** Google DevFest 2026  
+**Speaker:** Budi Oktaviyan, Android GDE  
+**Length:** 30 minutes, including a 5-minute live demo after slide 16
+
+Rewritten 11 Dec 2026 for the final 20-slide deck (Canva page N = slide N). The slides carry the message; these notes are a short backup. Slide text lives in SLIDES.md. Times come from OUTLINE.md.
 
 ---
 
-## 🧭 Ringkasan Alur Presentasi (6-Act Compact Narrative)
-1. **Setting the Stage (Slide 1 - 2)**: Realita skala perbankan jutaan nasabah dan beban layout XML bertingkat yang lambat.
-2. **Act 1: The UI North Star (Slide 3 - 4)**: Paradoks modernisasi UI, CIMB Niaga OctoInk Design System (Tokens, Atoms, Molecules), dan standar Stateless Compose dengan Multi-Preview Matrix.
-3. **Act 2: Grounded AI & Executable Skills (Slide 5 - 6)**: Mengapa raw LLM gagal/berhalusinasi, kekuatan SOP machine-readable `SKILL.md`, dan pipeline 11-step XML-to-Compose.
-4. **Act 3: Autonomous Testing Agent (Slide 7)**: Google Artemis Closed-Loop Agent (Perception to Action, Dynamic-First Coordinate-Fallback).
-5. **Act 4: Hero Case Studies (Slide 8 - 11)**: Pembuktian nyata: OCTO Widget (90% AI-generated Glance AppWidget & Compose settings) dan Transfer Own Account (Form Compose, Blueprint 4-Part Rekomendasi A, dan Multi-State Previews).
-6. **Act 5: Enterprise Tooling & Artemis Safety Pipeline (Slide 12 - 16)**: 4 instrumen pengaman: Compose Designer Web di browser, Remote Toggle, Artemis Multimodal Agent di HP fisik, A/B Visual Diff Heatmap, dan Inspeksi Paritas Otomatis.
-7. **Act 6: Results, Takeaways & Discussion (Slide 17 - 18)**: Efisiensi (+70% velocity, zero incidents), saran praktis untuk tim, dan penutup Q&A.
+### Slide 1: Title
+* **Time:** 0.5 minutes
+
+> "Hi everyone. I'm Budi, an Android GDE. Today I'll show how we tested a Jetpack Compose migration with Google Artemis, with lessons from a mobile banking app."
 
 ---
 
-### Slide 1: Title Slide (Cover)
-* **Estimasi Waktu:** 1.5 Menit
-* **Visual Cue:** Slide cover modern kanvas marun OctoInk (`#160404`), tag OCTO Mobile, Jetpack Compose, dan Google Artemis AI.
-* **Stage Tone:** Percaya diri, hangat, antusias membuka sesi DevFest.
+### Slide 2: What is Artemis, and why try it?
+* **Time:** 2 minutes
 
-#### 🎙️ Naskah Presenter:
-> "Halo semuanya, selamat pagi/siang rekan-rekan developer di DevFest Indonesia! Senang sekali bisa berdiri di panggung ini bersama teman-teman komunitas Android enthusiast hari ini.
+> "Artemis is an open-source tool from the google GitHub organization. You describe a task in plain language, and it runs the task on an Android phone or emulator. It works with Gemini and other models.
 >
-> Hari ini kita akan membahas sebuah topik yang menjadi kegelisahan sekaligus impian banyak mobile engineer di industri: **Modernisasi UI Aplikasi Skala Besar**. Judul sesi kita adalah: *Testing Jetpack Compose Migration with Google Artemis: Lessons from a Mobile Banking App*.
->
-> Di panggung ini, saya ingin membagikan kisah nyata dan *engineering journey* kami di CIMB Niaga OCTO Mobile—bagaimana kami mentransformasi ratusan layar legacy XML menjadi modern Jetpack Compose dengan bantuan AI Executable Skills, dan bagaimana kami memvalidasi paritas visualnya secara otonom menggunakan Google Artemis di perangkat fisik Android nyata tanpa script testing yang rapuh."
+> We tried it because checking every screen by hand is slow, and recorded scripts break when a layout changes. Artemis looks at the screen and decides each step. The Artemis team reports 99%+ on AndroidWorld, a benchmark from Google Research."
 
 ---
 
-### Slide 2: Setting the Stage: The Enterprise Scale & Legacy XML Bottlenecks
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** Dua kartu komparasi: Karakteristik aplikasi Core Banking vs Bottleneck layout XML.
-* **Stage Tone:** Menegaskan bobot perbankan dan rasa sakit legacy XML layout.
+### Slide 3: Inside Artemis: two runners on one engine
+* **Time:** 1 minute
 
-#### 🎙️ Naskah Presenter:
-> "Mari kita kenali medan pertempuran enterprise kami. OCTO Mobile melayani jutaan nasabah aktif di aplikasi konvensional `[OMO]` dan syariah `[SYA]` dengan volume transaksi masif seperti QRIS Tap via NFC, BI-FAST, dan transfer.
->
-> Di dunia core banking, **stability is feature number one**: nol toleransi terhadap downtime maupun regresi visual.
->
-> Di sisi lain, kami menghadapi warisan layout XML bertingkat 5 hingga 8 level ViewGroup—LinearLayout di dalam RelativeLayout di dalam FrameLayout—yang memicu latency render tinggi, overdraw parah pada HP entry-level nasabah, dan mutasi imperatif yang membuat tampilan tidak sinkron. Manual QA tidak sanggup memverifikasi ratusan layar pada puluhan resolusi layar secara akurat."
+> "Inside, one engine has two runners. FlashRunner runs the Flash profile, and GraphRunner runs the Pro profile. AI coding tools such as Antigravity talk to the engine over MCP, and the engine controls the Android device through ADB and UIAutomator2."
 
 ---
 
-### Slide 3: Act 1: The UI Migration Paradox & OctoInk North Star
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** Dua kartu: Paradoks migrasi UI vs Fondasi CIMB Niaga OctoInk Design System.
-* **Stage Tone:** Menawarkan solusi terstruktur atas dilema enterprise.
+### Slide 4: How it works: observe, decide, tap
+* **Time:** 1.5 minutes
 
-#### 🎙️ Naskah Presenter:
-> "Inilah paradoks yang dihadapi tim mobile: Developer menginginkan kecepatan deklaratif Jetpack Compose dan preview instan, sementara bisnis menuntut 100% paritas visual dan nol glitch transaksi.
+> "It works in a loop. It reads the screen layout and takes a screenshot. A model picks the next action. Then it taps the element by index, or falls back to coordinates if that fails, and looks at the screen again.
 >
-> Solusi kami adalah membangun fondasi Single Source of Truth: **CIMB Niaga OctoInk Design System**. Tersentralisasi dalam `core-ui-reference.json`, kami membakukan 31 komponen Atom (OctoButton, OctoText) dan 59 komponen Molecule (AccountSelector, AmountInput) dengan slot API murni. Ini memangkas hierarki XML menjadi 1 level render tree yang bebas overdraw."
+> Flash is one model, about 3 to 5 seconds per step. Pro splits the work into four roles and takes 15 to 40 seconds per step. We used Pro."
 
 ---
 
-### Slide 4: Act 1: UI Architecture Guardrails: Stateless & Multi-Preview
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** Prinsip Stateless composable vs Snippet kode Multi-Preview Matrix.
-* **Stage Tone:** Edukatif, menyoroti efisiensi preview instan tanpa emulator.
+### Slide 5: Why migrating a mobile banking app is hard
+* **Time:** 1.5 minutes
 
-#### 🎙️ Naskah Presenter:
-> "Standar arsitektur UI kami sangat tegas: Pemisahan total antara Stateful Wrapper dan Stateless Content. Composable rendering kami 100% stateless—hanya menerima data class murni dan callback user event, tanpa ketergantungan ViewModel apa pun.
+> "Now our side of the story. Our app has millions of active users, serves conventional and sharia banking in one app, and carries heavy traffic every day. A migration can't cause downtime or broken transactions, and the new screen has to look the same as the XML one.
 >
-> Ini memungkinkan Multi-Preview Matrix: kita bisa melihat tampilan Light Mode, Dark Mode, dan skala font lansia 1.5x langsung di Android Studio dalam <1 detik dengan mock data.
->
-> Selain itu, setiap komponen wajib memiliki `automationTestTag` untuk penargetan elemen otomatis oleh Google Artemis."
+> The old XML screens are deeply nested, slow on older phones and full of scattered styles. Comparing every migrated screen with the old one by hand doesn't scale. That's why we needed Artemis: it can open both screens and compare them for us."
 
 ---
 
-### Slide 5: Act 2: Why Raw Prompts Fail & The Power of Executable Skills
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** Komparasi halusinasi raw LLM vs SOP Executable Skills (`SKILL.md`).
-* **Stage Tone:** Kritis, membedah realita AI generatif di industri perbankan.
+### Slide 6: A design system that AI has to follow
+* **Time:** 1 minute
 
-#### 🎙️ Naskah Presenter:
-> "Mengapa prompt biasa ke LLM gagal saat migrasi UI perbankan? Karena model generik tidak tahu konteks lokal kita—ia berhalusinasi memakai `androidx.compose.material3.Button`, mengarang warna sembarangan, dan lupa insets edge-to-edge.
+> "Developers want Jetpack Compose with previews and reusable tokens, and the bank wants every screen built on OCTO Ink, our design system. With 500+ screens to move, we give the AI one source of truth for design and make it follow that source.
 >
-> Solusi kami adalah **Executable Skills (`.agents/skills/`)**: runbook SOP berbasis Git yang membakukan aturan desain, checklist verifikasi deterministik, dan batasan anti-halusinasi ketat agar AI bekerja layaknya compiler berdisiplin tinggi."
+> OCTO Ink has foundation tokens, 40+ atoms such as buttons and icons, and 100+ molecules such as payment cards and receipts."
 
 ---
 
-### Slide 6: Act 2: The 11-Step XML-to-Compose Migration Flow
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** 4 kolom alur migrasi 11-step pipeline.
-* **Stage Tone:** Taktikal, memberikan panduan implementasi langkah-demi-langkah.
+### Slide 7: From raw prompts to executable skills
+* **Time:** 1 minute
 
-#### 🎙️ Naskah Presenter:
-> "Inilah alur 11 langkah migrasi XML-to-Compose yang dijalankan AI:
-> 1. Audit pohon XML, 2. Mapping warna ke OctoColor, 3. Mapping dimensi ke OctoSize, 4. Mapping tipografi ke OctoTypography, 5. Ganti view dengan Octo Atoms, 6. Rakit menjadi Molecules, 7. Susun Scaffold & TopBar, 8. Terapkan edge-to-edge system bar insets, 9. Tambahkan QA automationTestTag, 10. Konfigurasi Multi-Preview matrix, dan 11. Hubungkan ke Remote Toggle fallback.
-> Setiap layout mengikuti langkah pasti ini."
+> "When we only prompted an LLM, it used standard Android widgets, skipped our tokens, let the keyboard cover buttons and missed the XML layout. We ended up rewriting those screens by hand.
+>
+> So we wrote skills: step-by-step guides in a SKILL.md that the AI follows. They list every OCTO Ink token and component, and every screen they build uses MVI."
 
 ---
 
-### Slide 7: Act 3: Artemis Closed-Loop Agent: Perception to Action
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** 4 pilar arsitektur Artemis: Multimodal Perception, Closed-Loop Planning, Resilient Locating, dan Verification.
-* **Stage Tone:** Antusias, menyoroti inovasi autonomous testing di perangkat fisik.
+### Slide 8: XML to Jetpack Compose in 11 steps
+* **Time:** 1 minute
 
-#### 🎙️ Naskah Presenter:
-> "Inilah rahasia utama pengujian otonom kami: Google Artemis Closed-Loop Agent. Berbeda dengan automation konvensional berbasis Appium yang rapuh jika ID tombol berubah, Artemis membaca UI hierarchy XML sekaligus melihat tangkapan layar live (multimodal perception).
->
-> Filosofi kuncinya adalah **'Dynamic-First, Coordinate-Fallback'**: Artemis mencoba mencari elemen secara semantik (teks, OCR, accessibility label), dan jika ada pergeseran layout, ia fallback ke koordinat absolut yang terverifikasi. Fast-action burst miliknya mampu menangani dialog pop-up transien tanpa terputus."
+> "Our skill moves a screen in 11 steps, grouped into Audit, Plan, Convert, and Test and Release. Artemis appears twice. In step 3 it captures the XML screen as the baseline, and in step 10 it compares the Jetpack Compose screen with that baseline. The old XML screen stays as a fallback."
 
 ---
 
-### Slide 8: Act 4: Hero Case Study #1 — OCTO Widget (Built ~90% by AI)
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** Screenshot nyata launcher widget: 5x2 bar dan 2x2 tile di HP Android.
-* **Stage Tone:** Bangga, memperlihatkan hasil karya nyata yang dibangun AI.
+### Slide 9: Screens built to preview and test
+* **Time:** 1 minute
 
-#### 🎙️ Naskah Presenter:
-> "Pada hero case study pertama kami, OCTO Widget, hampir 90% UI dibangun secara otonom oleh AI Agent.
->
-> Fitur ini menyediakan pintasan 1-tap di home launcher Android menggunakan Jetpack Glance 1.1.1 untuk transaksi seperti QRIS Tap via NFC, transfer, dan bayar tagihan, serta layar Compose Settings 600+ baris.
->
-> AI kami bahkan memecahkan bug platform Android 16 terkait remote views clip-path dengan melakukan in-memory bitmap prerendering. Waktu delivery dipangkas dari 2-3 minggu menjadi **hanya 2 hari**."
+> "Each screen takes read-only UI state and callbacks for user actions, so with mock data it previews in Android Studio without a device. One preview function gives us light mode, dark mode and large text. Every button and input also gets a test tag, such as btn_continue, so Artemis can find it."
 
 ---
 
-### Slide 9: Act 4: Hero Case Study #2 — Transfer Own Account UI
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** Screenshot target layar Transfer Own Account di Pixel 8.
-* **Stage Tone:** Serius, menekankan transaksi perbankan paling kritis.
+### Slide 10: OCTO Compose Designer
+* **Time:** 1 minute
 
-#### 🎙️ Naskah Presenter:
-> "Studi kasus kedua adalah jantung transaksi OCTO Mobile: Transfer Own Account. Layar aslinya merupakan XML 800 baris dengan 5 level ConstraintLayout dan LinearLayout yang rawan flickering saat visibility view berganti.
->
-> Kami mentransformasikan form transaksi multi-langkah ini ke declarative Jetpack Compose menggunakan kartu Source of Fund dinamis dan AmountInputField berbasis token OctoInk, lalu diverifikasi paritas visualnya di HP fisik menggunakan Google Artemis."
+> "To write the Jetpack Compose code faster, we use the OCTO Compose Designer. You upload a screenshot, an XML layout or a description, and it writes the code with a preview. It reads the same OCTO Ink components as our AI skills, and the preview runs in the browser with Kotlin/Wasm, so nobody has to build the app."
 
 ---
 
-### Slide 10: Act 4: Feature Modular UI Migration Blueprint
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** Diagram alur 4-tahap Rekomendasi A dan status rebase branch linear.
-* **Stage Tone:** Arsitektural, memberikan blueprint modularisasi yang telah tervalidasi di produksi.
+### Slide 11: Use case: Transfer Own Account
+* **Time:** 1.5 minutes
 
-#### 🎙️ Naskah Presenter:
-> "Alur migrasi fitur kami mengadopsi Blueprint 4-Tahap Rekomendasi A yang telah sukses dieksekusi dan direbase bersih ke branch `development` (`d418d22`):
-> * **Part 1 (`073ec97`):** Menyiapkan baseline safety net di modul `:app`, mengisolasi 24 berkas legacy `Old*`, dan membungkusnya di balik Remote Toggle.
-> * **Part 2 (`318f627`):** Membuat modul baru `:feature:transfer:own-account` berisi form Compose murni dengan token OctoInk; 74 dari 74 unit tests lulus sempurna!
-> * **Part 3 (`75a58f8`):** Melakukan integrasi router switch dan wiring Source of Fund di `:app`.
-> * **Part 4 (`ab2d85d`):** Menyelesaikan layar Summary serta Receipt di modul baru.
-> Seluruh alur ini memastikan isolasi total dari kode monolith legacy tanpa risiko regresi."
+> "Our use case is Transfer Own Account, moving money between your own accounts. Before, it was 800+ lines of XML in the app module, nested five levels deep, and showing or hiding a section made the screen flicker.
+>
+> Now it's Jetpack Compose in its own module, built from OCTO Ink components such as the account picker and the amount input."
 
 ---
 
-### Slide 11: Act 4: Transfer Own Account: Multi-State UI Previews
-* **Estimasi Waktu:** 1.5 Menit
-* **Visual Cue:** Dua kartu: Stateless UI rendering vs Preview matrix untuk berbagai status form.
-* **Stage Tone:** Praktis, menunjukkan efisiensi verifikasi status visual.
+### Slide 12: How we split the migration into 4 PRs
+* **Time:** 1.5 minutes
 
-#### 🎙️ Naskah Presenter:
-> "Keunggulan terbesar pemisahan stateless UI adalah kemampuannya dirender dalam berbagai status UI secara instan di Android Studio.
->
-> Kami memiliki preview untuk status form kosong, akun terpilih, input nominal aktif, hingga status error saldo tidak mencukupi dengan banner peringatan merah OctoInk. Semua variasi ini diverifikasi tanpa perlu mem-build APK atau menyalakan emulator."
+> "We split the work into four PRs, each small enough to review. The first kept the existing screen and put the old and new screens behind Firebase Remote Config. The second added a new module with the input screen in Jetpack Compose, with all 70+ unit tests passing. The third added the toggle that opens either screen. The fourth built the summary and receipt, so the whole journey stays in the new screens."
 
 ---
 
-### Slide 12: Act 5: Tool 1: Compose Designer Web
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** Screenshot web living storybook di browser Firebase Hosting.
-* **Stage Tone:** Bangga memperkenalkan internal tooling web.
+### Slide 13: Two ways to toggle the screens
+* **Time:** 1 minute
 
-#### 🎙️ Naskah Presenter:
-> "Tool pertama adalah Compose Designer Web. Kami membangun platform living storybook ini di web menggunakan Compose Multiplatform (Kotlin/Wasm) yang di-deploy ke Firebase Hosting.
->
-> Platform ini memangkas build monorepo Android Studio dari 20 menit menjadi <1 detik di browser, memungkinkan UI/UX Designer dan PM mereview 90+ komponen OctoInk langsung di web tanpa Android Studio, serta menjadi Single Source of Truth yang diekstrak menjadi `core-ui-reference.json` untuk grounding AI."
+> "We can toggle the screens in two ways. In production, Firebase Remote Config lets us go back to the XML screen without a new release, and turn the new screen on for a small group of users first. In debug builds, App Debug Tools has a toggle, and Artemis taps it to open either screen."
 
 ---
 
-### Slide 13: Act 5: Tool 2: Remote Toggle (Zero-Risk UI Rollout)
-* **Estimasi Waktu:** 1.5 Menit
-* **Visual Cue:** Snippet routing runtime switch & Screenshot Debug Tools di HP.
-* **Stage Tone:** Menegaskan mitigasi risiko perbankan.
+### Slide 14: How we used Artemis
+* **Time:** 1.5 minutes
 
-#### 🎙️ Naskah Presenter:
-> "Untuk menjamin nol risiko rilis, kami menggunakan Tool 2: Remote Toggle. Jalur navigasi utama dibungkus percabangan runtime sederhana: jika toggle aktif, aplikasi membuka layar Jetpack Compose baru; jika nonaktif, aplikasi me-render XML lama via `AndroidViewBinding`.
+> "Antigravity, our AI coding assistant, controls Artemis over MCP. It reads our code, so its journey test looks for test tags first, then text, then coordinates. We ran the Pro profile on an Android emulator, with the Artemis Accessibility Helper turned on.
 >
-> Fitur ini memungkinkan instant cloud rollback dalam hitungan milidetik lewat Remote Config, serta memudahkan QA dan Artemis berganti mode di menu Debug Tools."
+> Around Artemis we added test tags, the App Debug Tools toggle, and a report that puts screenshots of both screens side by side for reviewers."
 
 ---
 
-### Slide 14: Act 5: Tool 3: Google Artemis (Multimodal Android Agent)
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** Arsitektur Artemis Dual Engine, 3-Tier Multi-Provider Fallback, & verifikasi HP fisik.
-* **Stage Tone:** Impresif, menyoroti kecanggihan agentik AI di testing.
+### Slide 15: Same screen: XML vs Jetpack Compose
+* **Time:** 2 minutes
 
-#### 🎙️ Naskah Presenter:
-> "Tool ketiga adalah senjata andalan kami: Google Artemis. Artemis adalah autonomous multimodal agent yang menavigasi dan menguji aplikasi langsung di perangkat Android fisik via ADB.
+> "With the toggle off, Artemis opens the XML screen and takes a screenshot. With the toggle on, it does the same for the Jetpack Compose screen. Antigravity then measures 10+ components, and each one sits within 3 dp of its XML position. That measurement covers position only.
 >
-> Artemis memiliki dua mode eksekusi: **Artemis Flash** untuk interaksi reaktif secepat kilat, dan **Artemis Pro** untuk verifikasi grafik multi-agent. Yang terpenting, kami membakukan arsitektur **3-Tier Multi-Provider Fallback**: dimulai dari Google Gemini 3.5 Flash, otomatis failover ke OpenAI GPT-4o jika limit kuota tercapai, dan fallback ke Antigravity in-context driver. Hasilnya: pengujian otomatis berjalan 24/7 tanpa risiko terhenti di tengah jalan!"
+> The red boxes mark what still looks different. Another app engineer reviews the report, and the engineer who migrated the screen fixes the differences and runs the test again."
 
 ---
 
-### Slide 15: Act 5: Deep Dive #1: Artemis Autonomous A/B Visual Parity Diff
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** Dua gambar: Komparasi HP fisik (XML vs Compose) & Heatmap visual diff dengan highlight merah.
-* **Stage Tone:** Mengesankan, memperlihatkan bukti empiris paritas piksel.
+### Slide 16: The full journey: form + summary + receipt
+* **Time:** 1.5 minutes, then the demo
 
-#### 🎙️ Naskah Presenter:
-> "Inilah visualisasi alur A/B Parity Diff kami bersama Artemis. Artemis secara otonom mematikan toggle untuk merekam tampilan layar XML legacy di HP fisik. Kemudian ia menyalakan toggle dan membuka layar Compose baru.
->
-> Kedua viewport diselaraskan, dan algoritma computer vision Artemis menghasilkan heatmap visual diff pixel-by-pixel (`diff_visual_heatmap.png`). Setiap pergeseran 1px pada baseline font atau margin langsung terdeteksi warna merah transparan."
+> "Then we ran the whole transfer, end to end. On the form we enter IDR 50,000 and tap Continue. On the summary we check the amount and the destination account. The receipt shows a success message and the transaction details. The report shows that all three screens passed."
+
+*[Live demo, about 5 minutes. Then come back to this slide.]*
 
 ---
 
-### Slide 16: Act 5: Deep Dive #2: Artemis E2E Flow Verification & Reporting
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** Tangkapan layar runtime 3 layar transaksi (Form, Summary, Receipt) pada Pixel 10 Pro XL.
-* **Stage Tone:** Kritis, bangga dengan pembuktian nyata di perangkat live.
+### Slide 17: Results
+* **Time:** 1 minute
 
-#### 🎙️ Naskah Presenter:
-> "Deep dive kedua memperlihatkan keunggulan pamungkas Artemis: verifikasi end-to-end menyeluruh pada alur transaksi perbankan riil di runtime emulator Pixel 10 Pro XL.
->
-> Artemis menavigasi ketiga layar secara otonom:
-> 1. Mengisi **Form Own Account** dengan nominal IDR 50.000, memilih rekening sumber dan tujuan, serta menekan Continue.
-> 2. Memeriksa **Summary Screen** untuk memastikan kartu nominal IDR 50.000, nama penerima Alberto Gilberto, dan compact SummarySofCard 64dp tampil presisi.
-> 3. Mengonfirmasi transaksi dan memvalidasi **Receipt Screen** berstatus 'Successful!' dengan kartu tiket bergerigi dan ID transaksi resmi.
->
-> Hasilnya diterbitkan sebagai `e2e_verification_report_own_account.md` dengan status 100% Pass sebagai quality gate otomatis di Pull Request!"
+> "Screen checks took about 70% less time, based on our experience, because reviewers read the Artemis report instead of comparing by hand. We built the screen only with existing OCTO Ink components. And on the receipt you see here, the success message, the transaction details and the buttons match the XML screen."
+
+*Bridge to slide 18:* "All three screens passed, but Artemis did not do it alone."
 
 ---
 
-### Slide 17: Act 6: The Results: Enterprise Engineering Impact
-* **Estimasi Waktu:** 2 Menit
-* **Visual Cue:** Metrik dampak (+70% velocity, 0 incident) & Screenshot receipt parity verification.
-* **Stage Tone:** Penuh pencapaian, membagikan tips praktis.
+### Slide 18: What we learned from Artemis
+* **Time:** 2 minutes
 
-#### 🎙️ Naskah Presenter:
-> "Hasilnya sangat nyata: Turnaround time migrasi UI terpangkas hingga 70%, nol insiden produksi, 100% kepatuhan token desain, dan paritas visual 99.4%+ terverifikasi otomatis oleh Artemis.
+> "First, Artemis compared the screens by looking at them, and for exact positions we had Antigravity measure each component.
 >
-> Saran kami bagi tim yang ingin memulai:
-> 1. Mulai dari Token Desain dan bangun library Atom/Molecule terlebih dahulu.
-> 2. Kodifikasi SOP ke Executable Skills di Git.
-> 3. Bangun living storybook di Web untuk browser sign-off cepat.
-> 4. Manfaatkan Google Artemis untuk verifikasi paritas visual di HP fisik."
+> Second, the engineer fixed what Artemis found, the promo cards and the toolbar. The Continue button still looks different, and that was the engineer's call: it uses a different OCTO Ink component on purpose.
+>
+> Third, in the web console Artemis sometimes missed the Transfer Own Account menu and ran out of quota. A fallback model didn't help. Once we ran Artemis from Antigravity over MCP, it found and tapped the menu."
 
 ---
 
-### Slide 18: Q&A & Thank You
-* **Estimasi Waktu:** 5 - 10 Menit (Sesi Tanya Jawab)
-* **Visual Cue:** Layar terima kasih dengan ringkasan 3 pilar, kontak, GitHub link, dan logo CIMB Niaga OCTO Mobile.
-* **Stage Tone:** Hangat, terbuka, menyambut pertanyaan audiens.
+### Slide 19: Takeaway quote
+* **Time:** 1 minute
 
-#### 🎙️ Naskah Presenter:
-> "Tiga kesimpulan utama: Token Desain adalah fondasi pencegah halusinasi AI, Executable Skills membakukan alur migrasi menjadi proses deterministik, dan Google Artemis memberikan jaminan paritas visual objektif di perangkat nyata.
->
-> Terima kasih banyak rekan-rekan developer DevFest Indonesia! Semoga studi kasus modernisasi UI ke Jetpack Compose dan pengujian otonom dengan Google Artemis ini bermanfaat bagi tim engineering Anda. Sekarang kami membuka sesi tanya jawab dan diskusi!"
+*[Read the quote, then pause.]*
+
+> "Artemis gives you a report. You still decide what counts as a pass."
+
+---
+
+### Slide 20: Thank you
+* **Time:** 0.5 minutes
+
+> "Thank you for listening. I'm happy to take your questions now."
