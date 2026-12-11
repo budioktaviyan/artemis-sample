@@ -141,12 +141,66 @@ style: |
 ---
 
 <!-- Slide 3: Inside Artemis -->
-<!-- Synced from Canva 10 Dec 2026 (new slide 3, Canva 6; approved). The architecture diagram is redrawn in Canva (AI IDEs and dev workflows, MCP, core engine with FlashRunner and GraphRunner, physical Android device control); text unchanged, colors from DESIGN.md tokens. -->
+<!-- Synced from Canva 10 Dec 2026 (new slide 3, Canva 6; approved). The architecture diagram is redrawn in Canva (AI IDEs and dev workflows, MCP, core engine with FlashRunner and GraphRunner, physical Android device control); text unchanged, colors from DESIGN.md tokens. Drawn here as inline SVG with the Canva positions, 11 Dec 2026. -->
 ## Inside Artemis: two runners on one engine
 
-<div class="frame" style="background:#ffffff;"><img src="assets/artemis/artemis_architecture_diagram.png" alt="Artemis architecture: AI IDEs connect over MCP to the core engine with FlashRunner and GraphRunner, which drive an Android device" style="max-height:370px;width:auto;max-width:100%;" /></div>
-<p class="cap">FlashRunner runs the Flash profile. GraphRunner runs the Pro profile.</p>
-<p class="cap"><b>Source: <a href="https://github.com/google/artemis">github.com/google/artemis</a></b></p>
+<div>
+<svg viewBox="168 236 1554 577" role="img" aria-label="Artemis architecture: AI IDEs connect over MCP to the core engine with FlashRunner and GraphRunner, which drive an Android device" style="display:block;width:1033px;max-width:100%;height:auto;margin:0 auto;">
+<rect x="943.5" y="304" width="5" height="66" fill="#a7a9ac"/>
+<rect x="448.5" y="520" width="5" height="26" fill="#a7a9ac"/>
+<rect x="983.5" y="520" width="5" height="26" fill="#a7a9ac"/>
+<rect x="1478.5" y="520" width="5" height="26" fill="#a7a9ac"/>
+<rect x="943.5" y="685" width="5" height="66" fill="#a7a9ac"/>
+<rect x="170" y="238" width="1550" height="66" rx="16" fill="#e0f2ff" stroke="#333333" stroke-width="3"/>
+<rect x="1030" y="249" width="160" height="44" rx="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<rect x="1204" y="249" width="100" height="44" rx="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<rect x="1318" y="249" width="160" height="44" rx="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<rect x="1492" y="249" width="208" height="44" rx="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<rect x="715" y="320" width="460" height="34" rx="17" fill="#ffffff" stroke="#0065b3" stroke-width="2"/>
+<rect x="170" y="370" width="1550" height="150" rx="16" fill="#f0f0f0" stroke="#333333" stroke-width="3"/>
+<rect x="196" y="412" width="752" height="90" rx="12" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<rect x="972" y="412" width="722" height="90" rx="12" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<rect x="170" y="546" width="560" height="139" rx="14" fill="#fbf4ed" stroke="#333333" stroke-width="3"/>
+<rect x="750" y="546" width="470" height="139" rx="14" fill="#fbf4ed" stroke="#333333" stroke-width="3"/>
+<rect x="1240" y="546" width="480" height="139" rx="14" fill="#fbf4ed" stroke="#333333" stroke-width="3"/>
+<rect x="715" y="701" width="460" height="34" rx="17" fill="#ffffff" stroke="#0065b3" stroke-width="2"/>
+<rect x="170" y="751" width="1550" height="60" rx="16" fill="#ecfbe0" stroke="#333333" stroke-width="3"/>
+<rect x="1090" y="759" width="64" height="44" rx="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<rect x="1168" y="759" width="172" height="44" rx="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<rect x="1354" y="759" width="100" height="44" rx="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<rect x="1468" y="759" width="232" height="44" rx="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="196" y="280.6" font-size="26" fill="#333333" font-weight="700">AI IDEs and dev workflows</text>
+<text x="1110" y="279.8" font-size="22" fill="#333333" text-anchor="middle">Antigravity</text>
+<text x="1254" y="279.8" font-size="22" fill="#333333" text-anchor="middle">Cursor</text>
+<text x="1398" y="279.8" font-size="22" fill="#333333" text-anchor="middle">Claude Code</text>
+<text x="1596" y="279.8" font-size="22" fill="#333333" text-anchor="middle">CI/CD pipelines</text>
+<text x="945" y="345.8" font-size="22" fill="#0065b3" font-weight="700" text-anchor="middle">Model Context Protocol (MCP)</text>
+<text x="196" y="400.8" font-size="22" fill="#0065b3" font-weight="700">Artemis core engine</text>
+<text x="220" y="446.6" font-size="26" fill="#333333" font-weight="700">FlashRunner (reactive loop)</text>
+<text x="220" y="479.8" font-size="22" fill="#73767a">3 to 5 s per step, for CI and triage</text>
+<text x="996" y="446.6" font-size="26" fill="#333333" font-weight="700">GraphRunner (cognitive state graph)</text>
+<text x="996" y="479.8" font-size="22" fill="#73767a">Exploratory testing for 10+ hours</text>
+<text x="190" y="577.8" font-size="22" fill="#333333" font-weight="700">Progressive 3-layer grounding</text>
+<text x="190" y="611.2" font-size="20" fill="#333333">• Local OCR-XML (0 tokens, 85%+ of actions)</text>
+<text x="190" y="639.2" font-size="20" fill="#333333">• Embodied ER-2</text>
+<text x="190" y="667.2" font-size="20" fill="#333333">• Sandboxed CV</text>
+<text x="770" y="577.8" font-size="22" fill="#333333" font-weight="700">Pre-touch pixel gate &amp; Safety Net</text>
+<text x="770" y="611.2" font-size="20" fill="#333333">• Auto-dismiss dialogs</text>
+<text x="770" y="639.2" font-size="20" fill="#333333">• Micro-ROI check</text>
+<text x="770" y="667.2" font-size="20" fill="#333333">• Drift self-heal</text>
+<text x="1260" y="577.8" font-size="22" fill="#333333" font-weight="700">In-flight context compactor</text>
+<text x="1260" y="610.7" font-size="20" fill="#333333">• &gt;70% fewer tokens</text>
+<text x="1260" y="637.7" font-size="20" fill="#333333">• Keeps 10+ hour runs stable</text>
+<text x="945" y="726.8" font-size="22" fill="#0065b3" font-weight="700" text-anchor="middle">Model Context Protocol (MCP)</text>
+<text x="196" y="790.6" font-size="26" fill="#333333" font-weight="700">Physical Android device control</text>
+<text x="1122" y="789.8" font-size="22" fill="#333333" text-anchor="middle">ADB</text>
+<text x="1254" y="789.8" font-size="22" fill="#333333" text-anchor="middle">UIAutomator2</text>
+<text x="1404" y="789.8" font-size="22" fill="#333333" text-anchor="middle">scrcpy</text>
+<text x="1584" y="789.8" font-size="22" fill="#333333" text-anchor="middle">Live video stream</text>
+</svg>
+</div>
+<p class="cap" style="width:1030px;max-width:100%;text-align:left;color:#1e1e1e;font-size:18.7px;margin:24px auto 0;">FlashRunner runs the Flash profile. GraphRunner runs the Pro profile.</p>
+<p class="cap" style="width:1030px;max-width:100%;text-align:left;color:#1e1e1e;font-size:14.7px;margin:14px auto 0;"><b>Source: <a href="https://github.com/google/artemis" style="color:#ea4335;">github.com/google/artemis</a></b></p>
 
 <!-- Speaker note: Inside, one engine has two runners. FlashRunner runs the Flash profile, and GraphRunner runs the Pro profile. AI coding tools such as Antigravity talk to the engine over MCP, and the engine controls the Android device through ADB and UIAutomator2. -->
 
