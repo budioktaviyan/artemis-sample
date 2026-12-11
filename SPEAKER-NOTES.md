@@ -91,7 +91,7 @@ Rewritten 11 Dec 2026 for the final 20-slide deck (Canva page N = slide N). The 
 ### Slide 11: Use case: Transfer Own Account
 * **Time:** 1.5 minutes
 
-> "Our use case is Transfer Own Account, moving money between your own accounts. Before, it was around 2,000 lines of XML in the app module, nested five levels deep, and showing or hiding a section made the screen flicker.
+> "Our use case is Transfer Own Account, moving money between your own accounts. Before, it was around 2,000 lines of Kotlin classes in the app module, with layouts nested five levels deep, and showing or hiding a section made the screen flicker.
 >
 > Now it's Jetpack Compose in its own module, built from OCTO Ink components such as the account picker and the amount input."
 
