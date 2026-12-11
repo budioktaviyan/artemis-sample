@@ -25,6 +25,7 @@ Read this section first. It replaces older handoff sections where they disagree.
 - Canva design "Google DevFest 2026", id `DAHcIYcDxn0`, **20 slides**, 1920x1080. Canva page N = slide N = OUTLINE "New" number. Canva is the source of truth.
 - All 20 slides approved. Speaker notes rewritten. `SPEAKER-NOTES.md`, `SLIDES.md` and `OUTLINE.md` are synced.
 - Cities: Depok done (5 Dec). Surabaya 12 Dec, Bandung 19 Dec, then Bali.
+- Slides 5 and 11 changed by Budi on 11 Dec: slide 5 lost its last bullet ("That's why we needed Artemis", still spoken from the note); slide 11 now says ±2k lines of XML (was 800+). Layout of slide 5 tidied: title on one line, body 36 px.
 - Surabaya demo (Budi, 11 Dec): the report `visual-diff-report-own-account.html` plus the OCTO Compose Designer, as in Depok. No app demo. The app demo may be prepared for Bandung.
 - Stage timer: reach slide 6 at 6:30, slide 14 at 15:30, start the demo at 20:30 (after slide 16), back on slide 16 at 25:30.
 - Old slide numbers in older notes (old → now): 1→1, 3→2, 6→3, 5→4, 2→5, 8→6, 10→7, 11→8, 9→9, 16→10, 13→11, 14→12, 17→13, 18→14, 19→15, 20→16, 22→17, 21→18, 24→19, 25→20.
@@ -33,6 +34,7 @@ Read this section first. It replaces older handoff sections where they disagree.
 - Budi: rehearse (night of 11 Dec) and review the speaker notes of slides 1 to 12 and 14.
 - Before showing the Compose Designer live: its top bar shows the API address, model and key fields (black boxes cover them only in the slide 10 screenshot).
 - Bandung: if the demo app is ready, add two lines to the slide 16 speaker note: into the demo, "Now let me show you Antigravity and Artemis live, on a small app.", and back, "Now back to our transfer journey." (Budi asked to be reminded, 7 Dec.)
+- Waiting for Budi: keep the masks on slide 10 (black boxes) and slide 13 (blur) as a privacy exception to the screenshot rule? The unmasked designer screenshot was deleted in the cleanup; the debug tools original is in git history.
 - Budi handles the ZIP himself. The bank name in `DESIGN.md` (line 3 and the package path near line 513) is optional for now.
 - After Bali: delete `_backup-nama-bank/` (the original report HTML with the bank name in its header, not committed).
 - Still off the slides: 99.4% and "zero production incidents" (no evidence). The 70% figure is the team's estimate.

@@ -117,7 +117,7 @@ style: |
 ---
 
 <!-- Slide 2: What is Artemis, and why try it -->
-<!-- Synced from Canva 10 Dec 2026 (new slide 2, Canva 3; approved). Image: README ui_raw.png with three labels we drew (assets/artemis/artemis_console_labeled.svg). Speaker note not rewritten yet (rule 3). -->
+<!-- Synced from Canva 10 Dec 2026 (new slide 2, Canva 3; approved). Image: README ui_raw.png with three labels we drew (assets/artemis/artemis_console_labeled.svg). -->
 ## What is Artemis, and why try it?
 
 <div class="grid-2">
@@ -141,7 +141,7 @@ style: |
 ---
 
 <!-- Slide 3: Inside Artemis -->
-<!-- Synced from Canva 10 Dec 2026 (new slide 3, Canva 6; approved). The architecture diagram is redrawn in Canva (AI IDEs and dev workflows, MCP, core engine with FlashRunner and GraphRunner, physical Android device control); text unchanged, colors from DESIGN.md tokens. Speaker note not rewritten yet (rule 3). -->
+<!-- Synced from Canva 10 Dec 2026 (new slide 3, Canva 6; approved). The architecture diagram is redrawn in Canva (AI IDEs and dev workflows, MCP, core engine with FlashRunner and GraphRunner, physical Android device control); text unchanged, colors from DESIGN.md tokens. -->
 ## Inside Artemis: two runners on one engine
 
 <div class="frame" style="background:#ffffff;"><img src="assets/artemis/artemis_architecture_diagram.png" alt="Artemis architecture: AI IDEs connect over MCP to the core engine with FlashRunner and GraphRunner, which drive an Android device" style="max-height:370px;width:auto;max-width:100%;" /></div>
@@ -153,7 +153,7 @@ style: |
 ---
 
 <!-- Slide 4: How it works -->
-<!-- Synced from Canva 10 Dec 2026 (new slide 4, Canva 5; approved). Two columns; labels and "We used Pro." bold; Pro sub-bullets are hollow circles at 28 px. Speaker note not rewritten yet (rule 3). -->
+<!-- Synced from Canva 10 Dec 2026 (new slide 4, Canva 5; approved). Two columns; labels and "We used Pro." bold; Pro sub-bullets are hollow circles at 28 px. -->
 ## How it works: observe, decide, tap
 
 <div class="grid-2">
@@ -185,7 +185,7 @@ style: |
 ---
 
 <!-- Slide 5: Why migrating a mobile banking app is hard -->
-<!-- Synced from Canva 10 Dec 2026 (new slide 5, Canva 2; approved). Speaker note not rewritten yet (rule 3). -->
+<!-- Synced from Canva 11 Dec 2026 (Budi removed the last bullet; title on one line at 64 px, body 36 px). -->
 ## Why migrating a mobile banking app is hard
 
 * Millions of active users. One app serves conventional and sharia banking.
@@ -193,14 +193,13 @@ style: |
 * **No downtime, no broken transactions**, same look as the XML screen.
 * Legacy XML screens: views nested 5 to 8 levels deep, slow inflation on older phones, 500+ scattered styles.
 * Manual visibility and setText calls cause flicker and state mismatch.
-* **That's why we needed Artemis**.
 
 <!-- Speaker note: Now our side of the story. Our app has millions of active users, serves conventional and sharia banking in one app, and carries heavy traffic every day. A migration can't cause downtime or broken transactions, and the new screen has to look the same as the XML one. The old XML screens are deeply nested, slow on older phones and full of scattered styles. Comparing every migrated screen with the old one by hand doesn't scale. That's why we needed Artemis: it can open both screens and compare them for us. -->
 
 ---
 
 <!-- Slide 6: A design system that AI has to follow -->
-<!-- Synced from Canva 10 Dec 2026 (new slide 6, Canva 8; approved). Two columns plus a small explainer box (#F0F0F0, text #333333). Speaker note not rewritten yet (rule 3). -->
+<!-- Synced from Canva 10 Dec 2026 (new slide 6, Canva 8; approved). Two columns plus a small explainer box (#F0F0F0, text #333333). -->
 ## A design system that AI has to follow
 
 <div class="grid-2">
@@ -228,7 +227,7 @@ style: |
 ---
 
 <!-- Slide 7: From raw prompts to executable skills -->
-<!-- Synced from Canva 10 Dec 2026 (new slide 7, Canva 10; approved). Speaker note not rewritten yet (rule 3). -->
+<!-- Synced from Canva 10 Dec 2026 (new slide 7, Canva 10; approved). -->
 ## From raw prompts to executable skills
 
 <div class="grid-2">
@@ -370,13 +369,13 @@ private fun TransferContentPreview(
 ---
 
 <!-- Slide 11: Transfer Own Account -->
-<!-- Synced from Canva 10 Dec 2026 (new slide 11, approved). Text on the left, phone screenshot on the right. Bullets 30 px. Bold: "Before:" and "After:". -->
+<!-- Synced from Canva 10 Dec 2026 (new slide 11, approved); updated 11 Dec 2026 (800+ to ±2k, Budi). Text on the left, phone screenshot on the right. Bullets 30 px. Bold: "Before:" and "After:". -->
 ## Use case: Transfer Own Account
 
 <div class="grid-2">
 <div>
 
-* **Before:** 800+ lines of XML in `:app`, with layouts nested 5 levels deep.
+* **Before:** ±2k lines of XML in `:app`, with layouts nested 5 levels deep.
 * Showing or hiding a section made the screen flicker.
 * **After:** Jetpack Compose in its own module, built with the OCTO Ink design system.
 * Uses OCTO Ink components: an account picker and an amount input.
@@ -387,7 +386,7 @@ private fun TransferContentPreview(
 </div>
 </div>
 
-<!-- Speaker note: Our use case is Transfer Own Account, moving money between your own accounts. Before, it was 800+ lines of XML in the app module, nested five levels deep, and showing or hiding a section made the screen flicker. Now it's Jetpack Compose in its own module, built from OCTO Ink components such as the account picker and the amount input. -->
+<!-- Speaker note: Our use case is Transfer Own Account, moving money between your own accounts. Before, it was around 2,000 lines of XML in the app module, nested five levels deep, and showing or hiding a section made the screen flicker. Now it's Jetpack Compose in its own module, built from OCTO Ink components such as the account picker and the amount input. -->
 
 ---
 
