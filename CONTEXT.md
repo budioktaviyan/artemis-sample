@@ -36,7 +36,7 @@ Read this section first. It replaces older handoff sections where they disagree.
 - Bandung: if the demo app is ready, add two lines to the slide 16 speaker note: into the demo, "Now let me show you Antigravity and Artemis live, on a small app.", and back, "Now back to our transfer journey." (Budi asked to be reminded, 7 Dec.)
 - Masks (Budi, 11 Dec 2026, settled): keep the blur on slide 13 and the black boxes in the slide 10 screenshot (`assets/contoh_compose_designer_masked.png`, three top-bar fields). These two are agreed privacy exceptions to the no-manipulation rule for screenshots; do not raise them again.
 - Budi handles the ZIP himself. The bank name in `DESIGN.md` (line 3 and the package path near line 513) is optional for now.
-- After Bali: delete `_backup-nama-bank/` (the original report HTML with the bank name in its header, not committed).
+- `_backup-nama-bank/` (original report HTML with the bank name in its header) is gone: Budi deleted it on 11 Dec 2026.
 - Still off the slides: 99.4% and "zero production incidents" (no evidence). The 70% figure is the team's estimate.
 - The 11 Dec cleanup: 25 Canva uploads trashed (Budi then emptied Trash); Claude deleted `Claude outputs/`, the teach leftovers (kept `reference/mvi-architecture.md` for Q&A) and 36 unused files in `assets/`, on Budi's request.
 - Older slide-by-slide logs are at the end of this file ("Archive").
