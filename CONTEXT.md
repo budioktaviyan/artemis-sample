@@ -44,7 +44,7 @@ Read this section first. It replaces older handoff sections where they disagree.
 ### Rules from Budi (all still in force)
 - Rules for the Canva edits (Budi, 10 Dec 2026):
   1. Illustrations: first use the screenshots and images in `assets/`. Build an illustration natively in Canva only when no asset fits and Budi does not approve one.
-  2. Resources outside `assets/`, used only when Budi asks: `artemis-standalone.png` (initial setup screen), `token-usage-compose-designer.png` (token usage from the Compose Designer demo), `visual-diff-report-own-account.html` (example Artemis report and demo; keep until Bali).
+  2. Resources outside `assets/`, used only when Budi asks: `visual-diff-report-own-account.html` (example Artemis report and demo; keep until Bali). `artemis-standalone.png` and `token-usage-compose-designer.png` were deleted on 11 Dec 2026 (Budi asked); restore from git commit a131f24 if needed.
   3. Speaker notes: after Canva edits are approved, update `SPEAKER-NOTES.md` first, then the Canva notes, then sync `SLIDES.md`.
   4. Run `impeccable:impeccable` on every illustration we made ourselves (Canva or SVG), not on screenshots.
   5. ZIP for organizers (Budi makes it): public are `README.md`, `SLIDES.md`, `OUTLINE.md`, `SPEAKER-NOTES.md`, `DEVFEST-SLIDE-TEMPLATE.md`, `DESIGN.md` (bank name removed), the assets the slides use and the report HTML. Private: `CONTEXT.md`, `wayfinder/`. The GitHub repo stays private (forked from teammate derohimat); a demo app may go into a new folder in this repo.
