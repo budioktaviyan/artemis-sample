@@ -185,7 +185,7 @@ style: |
 ---
 
 <!-- Slide 5: Why migrating a mobile banking app is hard -->
-<!-- Synced from Canva 11 Dec 2026 (Budi removed the last bullet; title on one line at 64 px, body 36 px). -->
+<!-- Synced from Canva 11 Dec 2026 (title on one line at 64 px, body 36 px; Budi removed the last bullet, then put it back). -->
 ## Why migrating a mobile banking app is hard
 
 * Millions of active users. One app serves conventional and sharia banking.
@@ -193,6 +193,7 @@ style: |
 * **No downtime, no broken transactions**, same look as the XML screen.
 * Legacy XML screens: views nested 5 to 8 levels deep, slow inflation on older phones, 500+ scattered styles.
 * Manual visibility and setText calls cause flicker and state mismatch.
+* **That's why we needed Artemis**.
 
 <!-- Speaker note: Now our side of the story. Our app has millions of active users, serves conventional and sharia banking in one app, and carries heavy traffic every day. A migration can't cause downtime or broken transactions, and the new screen has to look the same as the XML one. The old XML screens are deeply nested, slow on older phones and full of scattered styles. Comparing every migrated screen with the old one by hand doesn't scale. That's why we needed Artemis: it can open both screens and compare them for us. -->
 
@@ -339,7 +340,6 @@ private fun TransferContentPreview(
 
 <!-- Slide 10: OCTO Compose Designer -->
 <!-- Synced from Canva 10 Dec 2026 (new slide 10, approved). Rebuilt from the storybook slide. Bullets 30 px. Bold: "writes Jetpack Compose code". Screenshot: assets/contoh_compose_designer_masked.png (API, username and endpoint URL masked), shown whole; browser frame resized to its ratio. Source in one text box like Canva 5. -->
-<p class="kicker yellow">How we judge it</p>
 
 <!-- Template: slide 42 (half screen, bullets left, screenshot right) -->
 ## OCTO Compose Designer
@@ -369,13 +369,13 @@ private fun TransferContentPreview(
 ---
 
 <!-- Slide 11: Transfer Own Account -->
-<!-- Synced from Canva 10 Dec 2026 (new slide 11, approved); updated 11 Dec 2026 (800+ lines of XML to ±2k lines of Kotlin classes, Budi). Text on the left, phone screenshot on the right. Bullets 30 px. Bold: "Before:" and "After:". -->
+<!-- Synced from Canva 10 Dec 2026 (new slide 11, approved); updated 11 Dec 2026 (800+ lines of XML to ±2k lines of Kotlin class, Budi). Text on the left, phone screenshot on the right. Bullets 30 px. Bold: "Before:" and "After:". -->
 ## Use case: Transfer Own Account
 
 <div class="grid-2">
 <div>
 
-* **Before:** ±2k lines of Kotlin classes in `:app`, with layouts nested 5 levels deep.
+* **Before:** ±2k lines of Kotlin class in `:app`, with layouts nested 5 levels deep.
 * Showing or hiding a section made the screen flicker.
 * **After:** Jetpack Compose in its own module, built with the OCTO Ink design system.
 * Uses OCTO Ink components: an account picker and an amount input.
@@ -386,7 +386,7 @@ private fun TransferContentPreview(
 </div>
 </div>
 
-<!-- Speaker note: Our use case is Transfer Own Account, moving money between your own accounts. Before, it was around 2,000 lines of Kotlin classes in the app module, with layouts nested five levels deep, and showing or hiding a section made the screen flicker. Now it's Jetpack Compose in its own module, built from OCTO Ink components such as the account picker and the amount input. -->
+<!-- Speaker note: Our use case is Transfer Own Account, moving money between your own accounts. Before, it was around 2,000 lines of Kotlin class code in the app module, with layouts nested five levels deep, and showing or hiding a section made the screen flicker. Now it's Jetpack Compose in its own module, built from OCTO Ink components such as the account picker and the amount input. -->
 
 ---
 
@@ -442,7 +442,6 @@ Each PR stays small enough to review.
 
 <!-- Slide 13: Remote toggle -->
 <!-- Synced from Canva 10 Dec 2026 (new slide 13, approved). Main bullets 34 px, sub-bullet 28 px (hollow circle). Bold: "Firebase Remote Config" and "App Debug Tools" (commas not bold). -->
-<p class="kicker yellow">How we judge it</p>
 
 <!-- Template: slide 42 (half screen, code and bullets left, screenshot right) -->
 ## Two ways to toggle the screens
@@ -486,7 +485,6 @@ fun TransferEntryRoute(
 ---
 
 <!-- Slide 14: How we run Artemis -->
-<p class="kicker yellow">How we judge it</p>
 
 <!-- Template: slide 19 (bullets), two cards -->
 ## How we used Artemis
@@ -517,7 +515,6 @@ fun TransferEntryRoute(
 ---
 
 <!-- Slide 15: Same screen: XML vs Jetpack Compose -->
-<p class="kicker yellow">How we judge it</p>
 
 <!-- Template: slides 28 to 29 (photo pair) with steps; screenshots left, steps right -->
 ## Same screen: XML vs Jetpack Compose
@@ -558,9 +555,8 @@ fun TransferEntryRoute(
 ---
 
 <!-- Slide 16: The full journey: form + summary + receipt -->
-<p class="kicker yellow">How we judge it</p>
 
-<!-- Template: slides 28 to 29 (photo pair) with steps; three screenshots left, text right, like slide 19 -->
+<!-- Template: slides 28 to 29 (photo pair) with steps; three screenshots left, text right, like slide 15 -->
 ## The full journey: form + summary + receipt
 
 <div class="grid-2">
@@ -601,7 +597,7 @@ fun TransferEntryRoute(
 ---
 
 <!-- Slide 17: Results -->
-<!-- Layout: like slide 19. Left: the report's receipt screen pair (XML, Jetpack Compose) with bold labels. Right: heading and bullets. -->
+<!-- Layout: like slide 15. Left: the report's receipt screen pair (XML, Jetpack Compose) with bold labels. Right: heading and bullets. -->
 ## Results
 
 <div class="grid-2">
@@ -623,7 +619,7 @@ fun TransferEntryRoute(
 ---
 
 <!-- Slide 18: What we learned from Artemis -->
-<!-- Layout: three numbered cards with solid arrows between them (same style as slide 14). Order follows the story: slide 19 (check, fix), then slide 20 (full journey, quota). -->
+<!-- Layout: three numbered cards with solid arrows between them (same style as slide 12). Order follows the story: slide 15 (check, fix), then slide 16 (full journey, quota). -->
 ## What we learned from Artemis
 
 <div class="grid-3">
@@ -654,7 +650,7 @@ In the web console, Artemis sometimes could not find the Transfer Own Account me
 <!-- Slide 19: Quote -->
 <!-- Template: slides 22 to 26 (statement or quote with scalloped brackets and a DevFest logo). -->
 <!-- _class: quote-slide -->
-<!-- Synced from Canva 11 Dec 2026: takeaway quote only, no label, kicker or name (matches Canva 24). -->
+<!-- Synced from Canva 11 Dec 2026: takeaway quote only, no label, kicker or name (slide 19 now). -->
 <p class="quote">“Artemis compares the screens, and <b>the engineer still decides</b>.”</p>
 
 <!-- Speaker note: [Read the quote, then pause.] Artemis gives you a report. You still decide what counts as a pass. -->
