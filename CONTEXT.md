@@ -848,6 +848,7 @@ Source: https://rnd-omo-compose-designer.web.app/storybook (Compose Designer Web
 - Screenshot edges check (Budi, 5 Dec 2026): no white gaps at the top of any app screenshot (slides 13, 17, 19, 20, 23). The raw 1344x2992 captures end in a light gesture-bar strip (72 rows, about 16px on the slide; a first check counted only 30 and the fix was too small). It only shows against a dark background: slide 20's receipt. Only slide 20's receipt image is enlarged inside its frame (304.5x678 at -4.05/0, 18px hidden at the bottom) so the strip is hidden. Form and summary stay full frame (296.4x660): Budi did not want their Continue/Confirm buttons pushed to the bottom edge (5 Dec 2026). Slides 13, 17 and 19 have white screen backgrounds there, so nothing changed.
 
 - Locking rule (Budi, 5 Dec 2026): only the first and last slides are locked entirely. Other slides do not need their cards or logos locked (this replaces the earlier lock-every-card rule).
+- Locking update (Budi, 11 Dec 2026): on slide 1 (title) and slide 20 (thank you) he now leaves some parts unlocked on purpose. Do not report this as a problem and do not lock them.
 
 ### Open for the next cities (after 5 Dec 2026)
 - Slide 21: live demo, skipped for now.
