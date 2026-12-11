@@ -34,7 +34,7 @@ Read this section first. It replaces older handoff sections where they disagree.
 - Budi: rehearse (night of 11 Dec) and review the speaker notes of slides 1 to 12 and 14.
 - Before showing the Compose Designer live: its top bar shows the API address, model and key fields (black boxes cover them only in the slide 10 screenshot).
 - Bandung: if the demo app is ready, add two lines to the slide 16 speaker note: into the demo, "Now let me show you Antigravity and Artemis live, on a small app.", and back, "Now back to our transfer journey." (Budi asked to be reminded, 7 Dec.)
-- Masks (Budi, 11 Dec 2026): keep the blur on slide 13 (Canva 13) as it is. Open: slide 10 still uses `assets/contoh_compose_designer_masked.png` (black boxes over three top-bar fields). Budi thought it was a newer image; ask him whether to keep it or to replace it with a new screenshot he takes with those fields empty.
+- Masks (Budi, 11 Dec 2026, settled): keep the blur on slide 13 and the black boxes in the slide 10 screenshot (`assets/contoh_compose_designer_masked.png`, three top-bar fields). These two are agreed privacy exceptions to the no-manipulation rule for screenshots; do not raise them again.
 - Budi handles the ZIP himself. The bank name in `DESIGN.md` (line 3 and the package path near line 513) is optional for now.
 - After Bali: delete `_backup-nama-bank/` (the original report HTML with the bank name in its header, not committed).
 - Still off the slides: 99.4% and "zero production incidents" (no evidence). The 70% figure is the team's estimate.
