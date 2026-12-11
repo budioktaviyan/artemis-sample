@@ -39,6 +39,7 @@ Read this section first. It replaces older handoff sections where they disagree.
 - `_backup-nama-bank/` (original report HTML with the bank name in its header) is gone: Budi deleted it on 11 Dec 2026.
 - Still off the slides: 99.4% and "zero production incidents" (no evidence). The 70% figure is the team's estimate.
 - The 11 Dec cleanup: 25 Canva uploads trashed (Budi then emptied Trash); Claude deleted `Claude outputs/`, the teach leftovers (kept `reference/mvi-architecture.md` for Q&A) and 36 unused files in `assets/`, on Budi's request.
+- `wayfinder/` is in git since 11 Dec 2026 (Budi: it may still be needed). It stays private: leave it and `CONTEXT.md` out of the organizer ZIP.
 - Older slide-by-slide logs are at the end of this file ("Archive").
 
 ### Rules from Budi (all still in force)
