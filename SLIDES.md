@@ -369,13 +369,13 @@ private fun TransferContentPreview(
 ---
 
 <!-- Slide 11: Transfer Own Account -->
-<!-- Synced from Canva 10 Dec 2026 (new slide 11, approved); updated 11 Dec 2026 (800+ lines of XML to ±2k lines of Kotlin class, Budi). Text on the left, phone screenshot on the right. Bullets 30 px. Bold: "Before:" and "After:". -->
+<!-- Synced from Canva 10 Dec 2026 (new slide 11, approved); updated 11 Dec 2026 (800+ lines of XML to ±2k lines of Kotlin classes, Budi). Text on the left, phone screenshot on the right. Bullets 30 px. Bold: "Before:" and "After:". -->
 ## Use case: Transfer Own Account
 
 <div class="grid-2">
 <div>
 
-* **Before:** ±2k lines of Kotlin class in `:app`, with layouts nested 5 levels deep.
+* **Before:** ±2k lines of Kotlin classes in `:app`, with layouts nested 5 levels deep.
 * Showing or hiding a section made the screen flicker.
 * **After:** Jetpack Compose in its own module, built with the OCTO Ink design system.
 * Uses OCTO Ink components: an account picker and an amount input.
@@ -386,7 +386,7 @@ private fun TransferContentPreview(
 </div>
 </div>
 
-<!-- Speaker note: Our use case is Transfer Own Account, moving money between your own accounts. Before, it was around 2,000 lines of Kotlin class code in the app module, with layouts nested five levels deep, and showing or hiding a section made the screen flicker. Now it's Jetpack Compose in its own module, built from OCTO Ink components such as the account picker and the amount input. -->
+<!-- Speaker note: Our use case is Transfer Own Account, moving money between your own accounts. Before, it was around 2,000 lines of Kotlin classes in the app module, with layouts nested five levels deep, and showing or hiding a section made the screen flicker. Now it's Jetpack Compose in its own module, built from OCTO Ink components such as the account picker and the amount input. -->
 
 ---
 
