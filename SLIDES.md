@@ -117,7 +117,7 @@ style: |
 ---
 
 <!-- Slide 2: What is Artemis, and why try it -->
-<!-- Synced from Canva 10 Dec 2026 (new slide 2, Canva 3; approved). Image: README ui_raw.png with three labels we drew (assets/artemis/artemis_console_labeled.svg). -->
+<!-- Synced from Canva 10 Dec 2026 (new slide 2, Canva 3; approved). Image: README ui_raw.png with three labels we drew (assets/artemis_console_labeled.svg). -->
 ## What is Artemis, and why try it?
 
 <div class="grid-2">
@@ -131,7 +131,7 @@ style: |
 * The Artemis team reports 99%+ on AndroidWorld.
 </div>
 <div>
-<div class="frame"><img src="assets/artemis/artemis_console_labeled.png" alt="Artemis web console with three labels: you type the task here, Artemis plans the next step, then it swipes and taps" style="width:100%;" /></div>
+<div class="frame"><img src="assets/artemis_console_labeled.png" alt="Artemis web console with three labels: you type the task here, Artemis plans the next step, then it swipes and taps" style="width:100%;" /></div>
 <p class="cap"><b>Image: Artemis web console. Source: <a href="https://github.com/google/artemis">github.com/google/artemis</a></b></p>
 </div>
 </div>
