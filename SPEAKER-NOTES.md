@@ -4,7 +4,7 @@
 **Speaker:** Budi Oktaviyan, Android GDE  
 **Length:** 30 minutes, including a 5-minute live demo after slide 16
 
-Rewritten 11 Dec 2026 for the final 20-slide deck (Canva page N = slide N). The slides carry the message; these notes are a short backup. Slide text lives in SLIDES.md. Times come from OUTLINE.md.
+Rewritten 11 Dec 2026 for the final 20-slide deck (Canva page N = slide N). Reordered 19 Dec 2026: "Why migrating a mobile banking app is hard" moved from slide 5 to slide 2. The slides carry the message; these notes are a short backup. Slide text lives in SLIDES.md. Times come from OUTLINE.md.
 
 ---
 
@@ -15,7 +15,16 @@ Rewritten 11 Dec 2026 for the final 20-slide deck (Canva page N = slide N). The 
 
 ---
 
-### Slide 2: What is Artemis, and why try it?
+### Slide 2: Why migrating a mobile banking app is hard
+* **Time:** 1.5 minutes
+
+> "Our mobile banking app has millions of active users, serves conventional and sharia banking in one app, and carries heavy traffic every day. A migration can't cause downtime or broken transactions, and the new screen has to look the same as the XML one.
+>
+> The old XML screens are deeply nested, slow on older phones and full of scattered styles. Comparing every migrated screen with the old one by hand doesn't scale. That's why we needed Artemis: it can open both screens and compare them for us."
+
+---
+
+### Slide 3: What is Artemis, and why try it?
 * **Time:** 2 minutes
 
 > "Artemis is an open-source tool from the google GitHub organization. You describe a task in plain language, and it runs the task on an Android phone or emulator. It works with Gemini and other models.
@@ -24,14 +33,14 @@ Rewritten 11 Dec 2026 for the final 20-slide deck (Canva page N = slide N). The 
 
 ---
 
-### Slide 3: Inside Artemis: two runners on one engine
+### Slide 4: Inside Artemis: two runners on one engine
 * **Time:** 1 minute
 
 > "Inside, one engine has two runners. FlashRunner runs the Flash profile, and GraphRunner runs the Pro profile. AI coding tools such as Antigravity talk to the engine over MCP, and the engine controls the Android device through ADB and UIAutomator2."
 
 ---
 
-### Slide 4: How it works: observe, decide, tap
+### Slide 5: How it works: observe, decide, tap
 * **Time:** 1.5 minutes
 
 > "It works in a loop. It reads the screen layout and takes a screenshot. A model picks the next action. Then it taps the element by index, or falls back to coordinates if that fails, and looks at the screen again.
@@ -40,19 +49,10 @@ Rewritten 11 Dec 2026 for the final 20-slide deck (Canva page N = slide N). The 
 
 ---
 
-### Slide 5: Why migrating a mobile banking app is hard
-* **Time:** 1.5 minutes
-
-> "Now our side of the story. Our app has millions of active users, serves conventional and sharia banking in one app, and carries heavy traffic every day. A migration can't cause downtime or broken transactions, and the new screen has to look the same as the XML one.
->
-> The old XML screens are deeply nested, slow on older phones and full of scattered styles. Comparing every migrated screen with the old one by hand doesn't scale. That's why we needed Artemis: it can open both screens and compare them for us."
-
----
-
 ### Slide 6: A design system that AI has to follow
 * **Time:** 1 minute
 
-> "Developers want Jetpack Compose with previews and reusable tokens, and the bank wants every screen built on OCTO Ink, our design system. With 500+ screens to move, we give the AI one source of truth for design and make it follow that source.
+> "Back to our migration. Developers want Jetpack Compose with previews and reusable tokens, and the bank wants every screen built on OCTO Ink, our design system. With 500+ screens to move, we give the AI one source of truth for design and make it follow that source.
 >
 > OCTO Ink has foundation tokens, 40+ atoms such as buttons and icons, and 100+ molecules such as payment cards and receipts."
 
@@ -134,7 +134,11 @@ Rewritten 11 Dec 2026 for the final 20-slide deck (Canva page N = slide N). The 
 
 > "Then we ran the whole transfer, end to end. On the form we enter IDR 50,000 and tap Continue. On the summary we check the amount and the destination account. The receipt shows a success message and the transaction details. The report shows that all three screens passed."
 
+> "Now let me show you Antigravity and Artemis live, on a small app. Our team used Pro. For this demo I'm using Flash, because it's faster."
+
 *[Live demo, about 5 minutes. Then come back to this slide.]*
+
+> "Now back to our transfer journey."
 
 ---
 

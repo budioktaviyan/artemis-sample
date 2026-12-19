@@ -19,7 +19,7 @@ A new slide order for one deck used in Surabaya (12 Dec 2026), Bandung and Bali,
 - Dates: today's work starts 7 Dec 2026. Aim to agree the order by 9 to 10 Dec, so Canva edits and rehearsal fit before 12 Dec. Demo app or report: decided by the night of 10 Dec; rehearse on 11 Dec.
 - Fixed constraints:
   - One deck for all remaining cities, about 30 to 35 minutes per city.
-  - Big order (Budi, 7 Dec 2026), never reversed: first what Artemis is, then the OCTO use case that uses Artemis and Antigravity. Artemis and Antigravity are the selling point for the event.
+  - Big order (Budi, 7 Dec 2026), never reversed: first what Artemis is, then the OCTO use case that uses Artemis and Antigravity. Artemis and Antigravity are the selling point for the event. Amended by Budi on 19 Dec 2026, after Surabaya: the migration background (slide 5) now comes first, as slide 2, before the Artemis slides.
   - The deck must still show the OCTO use case (Transfer Own Account), the OCTO Ink design system and the Compose Designer. Budi's team says they kept following OCTO Ink when they tried Artemis.
   - After slide 20 (the full journey) comes a live demo with no slide and no backup video, then back to slide 20, then the bridge line "All three screens passed, but Artemis did not do it alone." into "What we learned from Artemis". The demo shows Antigravity driving Artemis on a simple demo app, in a 5-minute slot that includes going back to slide 20. If the app is not ready, Budi shows `visual-diff-report-own-account.html` instead.
   - Deck rules in `../../CONTEXT.md` (Rules from Budi) still apply: no "flow", no bank name, no GPT-4o or OpenAI, rounded numbers, "POs", "Jetpack Compose", "OCTO Ink".
