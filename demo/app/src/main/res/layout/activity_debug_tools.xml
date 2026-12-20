@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/Toolbar"
+        android:text="Debug Tools" />
+
+    <Switch
+        android:id="@+id/switch_compose"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:paddingHorizontal="16dp"
+        android:text="Use Jetpack Compose for Transfer"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/btn_open_transfer"
+        style="@style/PrimaryButton"
+        android:layout_margin="16dp"
+        android:text="Open Transfer" />
+
+</LinearLayout>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/toolbar"
+        style="@style/Toolbar"
+        android:text="Transfer" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/label_from"
+            style="@style/Body"
+            android:text="Transfer from" />
+
+        <LinearLayout
+            android:id="@+id/card_from"
+            style="@style/AccountCard">
+
+            <TextView
+                style="@style/AccountName"
+                android:text="Main Savings" />
+
+            <TextView
+                style="@style/Body"
+                android:layout_marginTop="4dp"
+                android:text="1234 5678 90" />
+
+            <TextView
+                android:id="@+id/text_balance"
+                style="@style/Body"
+                android:layout_marginTop="4dp"
+                android:text="Balance: IDR 2,500,000" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/label_to"
+            style="@style/Body"
+            android:layout_marginTop="24dp"
+            android:text="Transfer to" />
+
+        <LinearLayout
+            android:id="@+id/card_to"
+            style="@style/AccountCard">
+
+            <TextView
+                style="@style/AccountName"
+                android:text="Holiday Fund" />
+
+            <TextView
+                style="@style/Body"
+                android:layout_marginTop="4dp"
+                android:text="0987 6543 21" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/label_amount"
+            style="@style/Body"
+            android:layout_marginTop="24dp"
+            android:text="Transfer amount" />
+
+        <EditText
+            android:id="@+id/input_amount"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_box"
+            android:hint="IDR 0"
+            android:includeFontPadding="false"
+            android:inputType="number"
+            android:letterSpacing="0"
+            android:paddingHorizontal="16dp"
+            android:textColor="@color/fg_primary"
+            android:textColorHint="@color/fg_placeholder"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_continue"
+        style="@style/PrimaryButton"
+        android:layout_margin="16dp"
+        android:text="Continue" />
+
+</LinearLayout>

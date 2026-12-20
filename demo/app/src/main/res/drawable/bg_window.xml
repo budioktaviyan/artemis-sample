@@ -1,0 +1,7 @@
+<!-- Brand color behind the status bar, white below it. Both transfer screens draw on top of this. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/bg_brand_bolder" />
+    <item
+        android:drawable="@android:color/white"
+        android:top="80dp" />
+</layer-list>

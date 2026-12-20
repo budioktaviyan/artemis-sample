@@ -1,0 +1,9 @@
+<!-- Values are the semantic color tokens in DESIGN.md. -->
+<resources>
+    <color name="bg_brand_bolder">#780000</color>
+    <color name="bg_brand_bold">#AB0000</color>
+    <color name="fg_primary">#333333</color>
+    <color name="fg_secondary">#73767A</color>
+    <color name="fg_placeholder">#B2B2B2</color>
+    <color name="border_secondary">#A7A9AC</color>
+</resources>
