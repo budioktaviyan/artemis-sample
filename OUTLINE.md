@@ -1,6 +1,6 @@
 # Slide outline: Testing Jetpack Compose Migration with Google Artemis
 
-Google DevFest 2026, Developer Track, Intermediate. Depok was the first city (5 Dec 2026). The remaining cities use this one deck: Surabaya (12 Dec 2026, done), Bandung (19 Dec 2026) and Bali. Surabaya gave about 40 minutes and Bandung gives about 35; the talk stays planned for 30 minutes. Q&A is held by the organizers after the talk. Audience: about 80% college students, 20% professionals.
+Google DevFest 2026, Developer Track, Intermediate. Depok was the first city (5 Dec 2026). The remaining cities use this one deck: Surabaya (12 Dec 2026, done), Bandung (19 Dec 2026, done) and Bali (26 Dec 2026). Surabaya gave about 40 minutes and Bandung gives about 35; the talk stays planned for 30 minutes. Q&A is held by the organizers after the talk. Audience: about 80% college students, 20% professionals.
 
 Order agreed with Budi on 9 Dec 2026 ([Draft of the new slide order](wayfinder/deck-v2/tickets/0005-new-slide-order-draft.md)), changed on 19 Dec 2026 after Surabaya: the migration background moved from slide 5 to slide 2. "New" is the position in the talk; "Canva" is the slide number in the current 25-slide Canva design (`DAHcIYcDxn0`) before the edits. Main points are working wording: final slide text is written during the Canva edits, through humanizer, no-ai-slop and stop-slop. Canva stays the source of truth for slide text; `SLIDES.md` is synced from it.
 
@@ -43,7 +43,7 @@ Timing: Budi keeps the pace in delivery. Checkpoints on the stage timer: slide 6
 | 14 | 18 | keep, team choices only; approved 10 Dec 2026 | Our setup: Antigravity, our AI coding assistant, controls Artemis over MCP; sub-bullet: it reads our code, so its journey test looks for test tags first, then text, then coordinates. Pro profile on an Android emulator. Artemis reads the screen through its Accessibility Helper, so we turned it on in Settings > Accessibility. What we added: test tags (so Artemis can find them), the App Debug Tools toggle, a report for reviewers. Source line to the Artemis README (github.com/google/artemis). No quota line. | 1.5 |
 | 15 | 19 | keep; approved 10 Dec 2026 | Same screen, XML against Jetpack Compose: every component sits within 3 dp of its XML position (largest move 2.7 dp). Red boxes on the components that still look different. Steps 1 and 2 say "With the App Debug Tools toggle off/on" (matches slides 13 and 14). Legend: "Still looks different from XML." | 2 |
 | 16 | 20 | keep, quota line removed; approved 10 Dec 2026 | The full journey passed: form, summary and receipt, from the report. | 1.5 |
-| demo | none | no slide | As in Depok: show `visual-diff-report-own-account.html` and the OCTO Compose Designer. Bandung (19 Dec 2026): live demo, Antigravity runs Artemis on the sample app in `demo/`. Then back to slide 16. | 5 |
+| demo | none | no slide | As in Depok: show `visual-diff-report-own-account.html` and the OCTO Compose Designer. Bandung (19 Dec 2026) and Bali (26 Dec 2026): live demo, Antigravity runs Artemis on the sample app in `demo/`. Then back to slide 16. | 5 |
 
 ## 5. Result and closing (about 4 min)
 

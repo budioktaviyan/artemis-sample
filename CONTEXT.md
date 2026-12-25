@@ -14,6 +14,12 @@
 
 Read this section first. It replaces older handoff sections where they disagree. Details for each slide are further down in this file.
 
+### Update before Bali (26 December 2026)
+- Bandung (19 Dec) went well: one live run of the demo on stage, Antigravity with Artemis over MCP. No slide changes after Bandung; Canva text and speaker notes still match `SLIDES.md` and `SPEAKER-NOTES.md` (checked 26 Dec 2026).
+- Bali is the last city (26 Dec 2026). Same deck, same demo.
+- Gemini 4 for Artemis, tried on the morning of 26 Dec with `gemini-3.5-flash-lite` as the fallback: `gemini-helium` and `gemini-4-hydrogen` both answered a plain `curl` test, but in a real Artemis run both hit repeated 504 Gateway Timeouts and made no progress after 2 minutes. `gemini-4-neon` returned 429 (not on Budi's free tier). Artemis stays on `gemini-3.5-flash-lite` with `gemini-3.1-flash-lite` as the fallback. Gemini 4 is still in the demo: Antigravity runs on Gemini Neon. Try Gemini 4 for Artemis again after Bali.
+- On stage, if asked about models: "Antigravity runs on Gemini 4 and compares the screens. Artemis uses a lighter Gemini model, because it only needs to tap and take screenshots."
+
 ### Update after Surabaya (19 December 2026)
 - Budi moved "Why migrating a mobile banking app is hard" from slide 5 to slide 2, in Canva and here: the migration background matters more than the Artemis details and has to come first. This replaces the older order "first what Artemis is, then the OCTO use case".
 - Slide numbers, 11 Dec → 19 Dec: 5→2, 2→3, 3→4, 4→5. Slides 1 and 6 to 20 keep their numbers. Notes dated 11 Dec 2026 or earlier use the old numbers, except the lines under "Rules from Budi", "Artemis facts" and the old → now list, which are updated.
@@ -37,7 +43,7 @@ Read this section first. It replaces older handoff sections where they disagree.
 ### Where we are (11 Dec 2026)
 - Canva design "Google DevFest 2026", id `DAHcIYcDxn0`, **20 slides**, 1920x1080. Canva page N = slide N = OUTLINE "New" number. Canva is the source of truth.
 - All 20 slides approved. Speaker notes rewritten. `SPEAKER-NOTES.md`, `SLIDES.md` and `OUTLINE.md` are synced.
-- Cities: Depok done (5 Dec), Surabaya done (12 Dec). Bandung 19 Dec, then Bali.
+- Cities: Depok done (5 Dec), Surabaya done (12 Dec), Bandung done (19 Dec). Bali 26 Dec, the last city.
 - Slides 5 and 11 changed by Budi on 11 Dec: slide 5 keeps its last bullet "That's why we needed Artemis" (removed for a short time, then put back); slide 11 now says ±2k lines of Kotlin classes (was 800+ lines of XML). Layout of slide 5 tidied: title on one line, body 36 px.
 - Surabaya demo (Budi, 11 Dec): the report `visual-diff-report-own-account.html` plus the OCTO Compose Designer, as in Depok. No app demo. The app demo may be prepared for Bandung.
 - Stage timer: reach slide 6 at 6:30, slide 14 at 15:30, start the demo at 20:30 (after slide 16), back on slide 16 at 25:30.
